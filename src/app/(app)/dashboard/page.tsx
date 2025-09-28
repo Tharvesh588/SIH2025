@@ -1,4 +1,3 @@
-'use client';
 
 import {
   Card,
@@ -18,7 +17,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { useLanguage } from '@/context/language-context';
+import { getTranslations } from '@/lib/get-translations';
 
 const weatherForecast = [
   { day: 'Today', Icon: Sun, temp: '28°C' },
@@ -26,8 +25,8 @@ const weatherForecast = [
   { day: 'Friday', Icon: Sun, temp: '30°C' },
 ];
 
-export default function DashboardPage() {
-  const { translations } = useLanguage();
+export default async function DashboardPage() {
+  const translations = await getTranslations();
 
   return (
     <div className="flex flex-col gap-8">

@@ -13,8 +13,8 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState('en');
+export const LanguageProvider = ({ children, initialLanguage }: { children: ReactNode, initialLanguage: string }) => {
+  const [language, setLanguage] = useState(initialLanguage);
 
   const translations = useMemo(() => {
     const langKey = language as keyof typeof translationsData;
@@ -23,9 +23,14 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     }
     return translationsData.en;
   }, [language]);
+  
+  const setLanguageAndCookie = (lang: string) => {
+    setLanguage(lang);
+    document.cookie = `language=${lang};path=/;max-age=31536000`;
+  }
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, translations }}>
+    <LanguageContext.Provider value={{ language, setLanguage: setLanguageAndCookie, translations }}>
       {children}
     </LanguageContext.Provider>
   );

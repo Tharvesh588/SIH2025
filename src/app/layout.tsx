@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
+import { ScriptProps } from 'next/script';
 
 export const metadata: Metadata = {
   title: {
@@ -11,6 +12,18 @@ export const metadata: Metadata = {
   description: 'Intelligent agriculture assistance for every farmer.',
 };
 
+const ThemeScript = () => {
+  const script = `
+    (function() {
+      const themeColor = localStorage.getItem('themeColor');
+      if (themeColor) {
+        document.documentElement.style.setProperty('--primary', themeColor);
+      }
+    })();
+  `;
+  return <script dangerouslySetInnerHTML={{ __html: script }} />;
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -19,6 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <ThemeScript />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

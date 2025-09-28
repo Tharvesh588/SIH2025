@@ -9,10 +9,12 @@ import {
 import { UserNav } from '@/components/user-nav';
 import { AppNav } from './_components/app-nav';
 import { LanguageProvider } from '@/context/language-context';
+import { cookies } from 'next/headers';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
+  const language = cookies().get('language')?.value || 'en';
   return (
-    <LanguageProvider>
+    <LanguageProvider initialLanguage={language}>
       <SidebarProvider>
         <Sidebar>
           <SidebarHeader>

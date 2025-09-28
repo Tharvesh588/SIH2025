@@ -20,6 +20,7 @@ import { useLanguage } from '@/context/language-context';
 import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { useRouter } from 'next/navigation';
 
 const themeColors = [
   { name: 'Green', value: 'green', hsl: '120 60% 40%' },
@@ -32,6 +33,7 @@ const themeColors = [
 export default function SettingsPage() {
   const { language, setLanguage, translations } = useLanguage();
   const { toast } = useToast();
+  const router = useRouter();
 
   const [selectedThemeHsl, setSelectedThemeHsl] = useState<string>('');
   const [selectedLanguage, setSelectedLanguage] = useState<string>(language);
@@ -47,6 +49,7 @@ export default function SettingsPage() {
   const handleSave = () => {
     if (selectedThemeHsl) {
       document.documentElement.style.setProperty('--primary', selectedThemeHsl);
+      localStorage.setItem('themeColor', selectedThemeHsl);
     }
     setLanguage(selectedLanguage);
 
@@ -54,6 +57,8 @@ export default function SettingsPage() {
       title: translations.toast.preferencesSaved.title,
       description: translations.toast.preferencesSaved.description,
     });
+    
+    router.refresh();
   };
 
   return (

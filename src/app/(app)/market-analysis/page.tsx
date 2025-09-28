@@ -1,5 +1,3 @@
-'use client';
-
 import {
   Card,
   CardContent,
@@ -18,7 +16,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { TrendingDown, TrendingUp, Minus } from 'lucide-react';
 import { PriceChart } from './_components/price-chart';
-import { useLanguage } from '@/context/language-context';
+import { getTranslations } from '@/lib/get-translations';
 
 const marketData = [
   { crop: 'Wheat', price: '$250/ton', trend: 'up', trend_value: '+2.5%' },
@@ -36,8 +34,8 @@ const TrendIcon = ({ trend }: { trend: string }) => {
   return <Minus className="h-4 w-4 text-muted-foreground" />;
 };
 
-export default function MarketAnalysisPage() {
-  const { translations } = useLanguage();
+export default async function MarketAnalysisPage() {
+  const translations = await getTranslations();
 
   const translatedMarketData = marketData.map(item => ({
     ...item,
