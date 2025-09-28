@@ -46,7 +46,7 @@ export default function AddChannelPage() {
     defaultValues: {
       name: '',
       description: '',
-      fields: Array(8).fill({ enabled: false, label: '' }),
+      fields: Array(8).fill(0).map(() => ({ enabled: false, label: '' })),
     },
   });
   
@@ -121,6 +121,9 @@ export default function AddChannelPage() {
                             checked={fieldProps.value.enabled}
                             onCheckedChange={(checked) => {
                               form.setValue(`fields.${index}.enabled`, !!checked);
+                              if (!checked) {
+                                form.setValue(`fields.${index}.label`, '');
+                              }
                             }}
                           />
                         </FormControl>
@@ -130,8 +133,7 @@ export default function AddChannelPage() {
                           </FormLabel>
                           <Input
                             placeholder={`${translations.addChannel.form.fields.fieldLabel} ${index + 1}`}
-                            value={fieldProps.value.label}
-                            onChange={(e) => form.setValue(`fields.${index}.label`, e.target.value)}
+                            {...form.register(`fields.${index}.label`)}
                             disabled={!form.watch(`fields.${index}.enabled`)}
                           />
                         </div>
