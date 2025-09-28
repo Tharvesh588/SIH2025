@@ -35,8 +35,44 @@ import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/context/language-context';
 import { useState, useTransition } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { handleWeatherRequest } from './actions';
-import type { DailyForecast } from '@/ai/flows/weather-forecast';
+
+interface DailyForecast {
+  day: string;
+  condition: string;
+  temp: number;
+  windSpeed?: number;
+}
+
+const weatherCodeToCondition: { [key: number]: string } = {
+    0: 'Sunny',
+    1: 'Sunny', 
+    2: 'Partly Cloudy',
+    3: 'Cloudy',
+    45: 'Cloudy', 
+    48: 'Cloudy', 
+    51: 'Drizzle',
+    53: 'Drizzle',
+    55: 'Drizzle',
+    56: 'Drizzle',
+    57: 'Drizzle',
+    61: 'Rainy',
+    63: 'Rainy',
+    65: 'Rainy',
+    66: 'Rainy',
+    67: 'Rainy',
+    71: 'Snowy',
+    73: 'Snowy',
+    75: 'Snowy',
+    77: 'Snowy',
+    80: 'Rainy',
+    81: 'Rainy',
+    82: 'Thunderstorm',
+    85: 'Snowy',
+    86: 'Snowy',
+    95: 'Thunderstorm',
+    96: 'Thunderstorm',
+    99: 'Thunderstorm',
+};
 
 const weatherIconMap: { [key: string]: React.ElementType } = {
   Sunny: Sun,
@@ -48,6 +84,22 @@ const weatherIconMap: { [key: string]: React.ElementType } = {
   Drizzle: CloudDrizzle,
   Default: Sun,
 };
+
+async function fetchWeather(lat: number, lon: number) {
+  const url = new URL('https://api.open-meteo.com/v1/forecast');
+  url.searchParams.set('latitude', lat.toString());
+  url.searchParams.set('longitude', lon.toString());
+  url.searchParams.set('current_weather', 'true');
+  url.searchParams.set('daily', 'weathercode,temperature_2m_max,temperature_2m_min');
+  url.searchParams.set('timezone', 'auto');
+  url.searchParams.set('forecast_days', '5');
+
+  const res = await fetch(url.toString());
+  if (!res.ok) {
+    throw new Error('Weather API returned status ' + res.status);
+  }
+  return await res.json();
+}
 
 export default function DashboardPage() {
   const { translations } = useLanguage();
@@ -68,14 +120,32 @@ export default function DashboardPage() {
             description: "Fetching weather data for your current location.",
           });
           startWeatherTransition(async () => {
-            const result = await handleWeatherRequest({ latitude, longitude });
-            if (result.success && result.data) {
-              setWeatherForecast(result.data.forecast);
-            } else {
+             try {
+              const result = await fetchWeather(latitude, longitude);
+              const forecast: DailyForecast[] = result.daily.time.map((t: string, i: number) => {
+                const date = new Date(t);
+                let dayLabel = date.toLocaleDateString(undefined, { weekday: 'short' });
+                if (i === 0) dayLabel = 'Today';
+                if (i === 1) dayLabel = 'Tmw';
+
+                return {
+                  day: dayLabel,
+                  condition: weatherCodeToCondition[result.daily.weathercode[i] as number] || 'Sunny',
+                  temp: Math.round((result.daily.temperature_2m_max[i] + result.daily.temperature_2m_min[i]) / 2),
+                };
+              });
+
+              if (result.current_weather) {
+                forecast[0].windSpeed = result.current_weather.windspeed;
+              }
+
+              setWeatherForecast(forecast);
+            } catch (error) {
+              console.error(error);
               toast({
                 variant: 'destructive',
                 title: "Weather Error",
-                description: result.error,
+                description: 'Failed to fetch weather forecast.',
               });
               setLocationStatus('error');
             }
@@ -143,7 +213,7 @@ export default function DashboardPage() {
                   className="w-full max-w-xs mx-auto"
                 >
                   <CarouselContent>
-                    {weatherForecast.map(({ day, condition, temp, windSpeed }) => {
+                    {weatherForecast.map(({ day, condition, temp }) => {
                        const Icon = weatherIconMap[condition] || weatherIconMap.Default;
                        return (
                          <CarouselItem key={day} className="basis-1/2 md:basis-1/3">
@@ -161,10 +231,12 @@ export default function DashboardPage() {
                   <CarouselPrevious />
                   <CarouselNext />
                 </Carousel>
-                <div className="mt-4 flex items-center text-sm text-muted-foreground">
-                  <Wind className="mr-2 h-4 w-4" />
-                  <span>Wind: {weatherForecast[0].windSpeed} km/h</span>
-                </div>
+                {weatherForecast[0]?.windSpeed &&
+                  <div className="mt-4 flex items-center text-sm text-muted-foreground">
+                    <Wind className="mr-2 h-4 w-4" />
+                    <span>Wind: {weatherForecast[0].windSpeed} km/h</span>
+                  </div>
+                }
               </>
             ) : (
                <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-full p-4">
