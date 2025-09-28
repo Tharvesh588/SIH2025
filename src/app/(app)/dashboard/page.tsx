@@ -27,7 +27,7 @@ import {
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/context/language-context';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 const defaultWeatherForecast = [
@@ -106,33 +106,44 @@ export default function DashboardPage() {
             <CardDescription>{translations.dashboard.weather.description}</CardDescription>
           </CardHeader>
           <CardContent>
-             <Carousel
-              opts={{
-                align: 'start',
-                loop: true,
-              }}
-              className="w-full max-w-xs mx-auto"
-            >
-              <CarouselContent>
-                {weatherForecast.map(({ day, Icon, temp }) => (
-                  <CarouselItem key={day} className="basis-1/2 md:basis-1/3">
-                    <div className="p-1">
-                      <div className="flex flex-col items-center space-y-1 rounded-lg bg-secondary/50 p-4">
-                        <span className="text-sm text-muted-foreground">{day}</span>
-                        <Icon className="h-8 w-8 text-accent" />
-                        <span className="font-bold">{temp}</span>
-                      </div>
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious />
-              <CarouselNext />
-            </Carousel>
-            <div className="mt-4 flex items-center text-sm text-muted-foreground">
-              <Wind className="mr-2 h-4 w-4" />
-              <span>{translations.dashboard.weather.wind}</span>
-            </div>
+            {locationStatus === 'success' ? (
+              <>
+                <Carousel
+                  opts={{
+                    align: 'start',
+                    loop: true,
+                  }}
+                  className="w-full max-w-xs mx-auto"
+                >
+                  <CarouselContent>
+                    {weatherForecast.map(({ day, Icon, temp }) => (
+                      <CarouselItem key={day} className="basis-1/2 md:basis-1/3">
+                        <div className="p-1">
+                          <div className="flex flex-col items-center space-y-1 rounded-lg bg-secondary/50 p-4">
+                            <span className="text-sm text-muted-foreground">{day}</span>
+                            <Icon className="h-8 w-8 text-accent" />
+                            <span className="font-bold">{temp}</span>
+                          </div>
+                        </div>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                  <CarouselPrevious />
+                  <CarouselNext />
+                </Carousel>
+                <div className="mt-4 flex items-center text-sm text-muted-foreground">
+                  <Wind className="mr-2 h-4 w-4" />
+                  <span>{translations.dashboard.weather.wind}</span>
+                </div>
+              </>
+            ) : (
+               <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-full p-4">
+                  <p className="mb-4">Please allow location access to view the weather forecast.</p>
+                  <Button onClick={requestLocation} disabled={locationStatus === 'loading'}>
+                    {locationStatus === 'loading' ? 'Loading...' : 'Allow Location'}
+                  </Button>
+                </div>
+            )}
           </CardContent>
         </Card>
 
@@ -221,5 +232,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
