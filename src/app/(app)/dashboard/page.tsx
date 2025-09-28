@@ -17,31 +17,43 @@ import {
 import {
   AreaChart,
   ArrowRight,
+  Cloud,
   Cloudy,
   FlaskConical,
   Sprout,
   Sun,
   Wind,
   LocateFixed,
+  Loader2,
+  CloudRain,
+  CloudLightning,
+  CloudSnow,
+  CloudDrizzle,
 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/context/language-context';
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { handleWeatherRequest } from './actions';
+import type { DailyForecast } from '@/ai/flows/weather-forecast';
 
-const defaultWeatherForecast = [
-  { day: 'Today', Icon: Sun, temp: '28°C' },
-  { day: 'Tomorrow', Icon: Cloudy, temp: '25°C' },
-  { day: 'Friday', Icon: Sun, temp: '30°C' },
-  { day: 'Saturday', Icon: Cloudy, temp: '26°C' },
-  { day: 'Sunday', Icon: Sun, temp: '29°C' },
-];
+const weatherIconMap: { [key: string]: React.ElementType } = {
+  Sunny: Sun,
+  Cloudy: Cloudy,
+  Rainy: CloudRain,
+  'Partly Cloudy': Cloud,
+  Thunderstorm: CloudLightning,
+  Snowy: CloudSnow,
+  Drizzle: CloudDrizzle,
+  Default: Sun,
+};
 
 export default function DashboardPage() {
   const { translations } = useLanguage();
-  const [weatherForecast, setWeatherForecast] = useState(defaultWeatherForecast);
+  const [weatherForecast, setWeatherForecast] = useState<DailyForecast[] | null>(null);
   const [locationStatus, setLocationStatus] = useState('pending');
+  const [isWeatherPending, startWeatherTransition] = useTransition();
   const { toast } = useToast();
 
   const requestLocation = () => {
@@ -50,13 +62,23 @@ export default function DashboardPage() {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const { latitude, longitude } = position.coords;
-          console.log('Location acquired:', { latitude, longitude });
-          // In a real app, you would fetch weather data here using the coordinates.
-          // For now, we'll just confirm that we got the location.
           setLocationStatus('success');
-           toast({
+          toast({
             title: "Location Acquired",
-            description: "Weather data updated for your current location.",
+            description: "Fetching weather data for your current location.",
+          });
+          startWeatherTransition(async () => {
+            const result = await handleWeatherRequest({ latitude, longitude });
+            if (result.success && result.data) {
+              setWeatherForecast(result.data.forecast);
+            } else {
+              toast({
+                variant: 'destructive',
+                title: "Weather Error",
+                description: result.error,
+              });
+              setLocationStatus('error');
+            }
           });
         },
         (error) => {
@@ -65,7 +87,7 @@ export default function DashboardPage() {
           toast({
             variant: 'destructive',
             title: "Location Error",
-            description: "Could not access your location. Showing default weather.",
+            description: "Could not access your location. Please enable location permissions in your browser settings.",
           });
         }
       );
@@ -99,41 +121,49 @@ export default function DashboardPage() {
                 <Cloudy className="h-6 w-6" />
                 {translations.dashboard.weather.title}
               </div>
-              <Button variant="ghost" size="icon" onClick={requestLocation} disabled={locationStatus === 'loading'}>
+              <Button variant="ghost" size="icon" onClick={requestLocation} disabled={locationStatus === 'loading' || isWeatherPending}>
                 <LocateFixed className="h-5 w-5" />
               </Button>
             </CardTitle>
             <CardDescription>{translations.dashboard.weather.description}</CardDescription>
           </CardHeader>
           <CardContent>
-            {locationStatus === 'success' ? (
+            {isWeatherPending ? (
+              <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-full p-4">
+                <Loader2 className="h-8 w-8 animate-spin mb-2" />
+                <p>Fetching weather data...</p>
+              </div>
+            ) : weatherForecast ? (
               <>
                 <Carousel
                   opts={{
                     align: 'start',
-                    loop: true,
+                    loop: false,
                   }}
                   className="w-full max-w-xs mx-auto"
                 >
                   <CarouselContent>
-                    {weatherForecast.map(({ day, Icon, temp }) => (
-                      <CarouselItem key={day} className="basis-1/2 md:basis-1/3">
-                        <div className="p-1">
-                          <div className="flex flex-col items-center space-y-1 rounded-lg bg-secondary/50 p-4">
-                            <span className="text-sm text-muted-foreground">{day}</span>
-                            <Icon className="h-8 w-8 text-accent" />
-                            <span className="font-bold">{temp}</span>
-                          </div>
-                        </div>
-                      </CarouselItem>
-                    ))}
+                    {weatherForecast.map(({ day, condition, temp, windSpeed }) => {
+                       const Icon = weatherIconMap[condition] || weatherIconMap.Default;
+                       return (
+                         <CarouselItem key={day} className="basis-1/2 md:basis-1/3">
+                           <div className="p-1">
+                             <div className="flex flex-col items-center space-y-1 rounded-lg bg-secondary/50 p-4">
+                               <span className="text-sm text-muted-foreground">{day}</span>
+                               <Icon className="h-8 w-8 text-accent" />
+                               <span className="font-bold">{temp}°C</span>
+                             </div>
+                           </div>
+                         </CarouselItem>
+                       );
+                    })}
                   </CarouselContent>
                   <CarouselPrevious />
                   <CarouselNext />
                 </Carousel>
                 <div className="mt-4 flex items-center text-sm text-muted-foreground">
                   <Wind className="mr-2 h-4 w-4" />
-                  <span>{translations.dashboard.weather.wind}</span>
+                  <span>Wind: {weatherForecast[0].windSpeed} km/h</span>
                 </div>
               </>
             ) : (
