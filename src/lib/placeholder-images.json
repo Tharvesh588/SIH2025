@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "farm-field",
+      "description": "A vibrant green farm field under a blue sky.",
+      "imageUrl": "https://images.unsplash.com/photo-1529313780224-1a12b68bed16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmYXJtJTIwZmllbGR8ZW58MHx8fHwxNzU4OTQ1MjM5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farm field"
+    },
+    {
+      "id": "weather-sun",
+      "description": "A bright sun in the sky.",
+      "imageUrl": "https://images.unsplash.com/photo-1621868669063-cf3fa7e998c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzdW4lMjBza3l8ZW58MHx8fHwxNzU5MDM3NDk1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sun sky"
+    },
+    {
+      "id": "market-stand",
+      "description": "A market stand with fresh produce.",
+      "imageUrl": "https://images.unsplash.com/photo-1652037255133-84dd4ed0f9a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYXJrZXQlMjBwcm9kdWNlfGVufDB8fHx8MTc1OTAwNjI1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "market produce"
+    }
+  ]
 }
