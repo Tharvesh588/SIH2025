@@ -17,6 +17,9 @@ import {
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/context/language-context';
+import { useState, useEffect } from 'react';
+import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 const themeColors = [
   { name: 'Green', value: 'green', hsl: '120 60% 40%' },
@@ -28,13 +31,29 @@ const themeColors = [
 
 export default function SettingsPage() {
   const { language, setLanguage, translations } = useLanguage();
+  const { toast } = useToast();
 
-  const handleThemeChange = (hsl: string) => {
-    document.documentElement.style.setProperty('--primary', hsl);
-  };
+  const [selectedThemeHsl, setSelectedThemeHsl] = useState<string>('');
+  const [selectedLanguage, setSelectedLanguage] = useState<string>(language);
 
-  const handleLanguageChange = (lang: string) => {
-    setLanguage(lang);
+  useEffect(() => {
+    const primaryColor = getComputedStyle(document.documentElement)
+      .getPropertyValue('--primary')
+      .trim();
+    setSelectedThemeHsl(primaryColor);
+    setSelectedLanguage(language);
+  }, [language]);
+
+  const handleSave = () => {
+    if (selectedThemeHsl) {
+      document.documentElement.style.setProperty('--primary', selectedThemeHsl);
+    }
+    setLanguage(selectedLanguage);
+
+    toast({
+      title: 'Preferences Saved',
+      description: 'Your new settings have been applied.',
+    });
   };
 
   return (
@@ -59,29 +78,36 @@ export default function SettingsPage() {
           <CardContent className="space-y-6">
             <div className="space-y-2">
               <Label>{translations.settings.appearance.themeColor.label}</Label>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 {themeColors.map((theme) => (
                   <Button
                     key={theme.value}
                     variant="outline"
-                    className="flex items-center gap-2"
-                    onClick={() => handleThemeChange(theme.hsl)}
+                    className={cn('flex items-center gap-2', {
+                      'ring-2 ring-ring': selectedThemeHsl === theme.hsl,
+                    })}
+                    onClick={() => setSelectedThemeHsl(theme.hsl)}
                   >
                     <div
-                      className="h-4 w-4 rounded-full"
+                      className="h-4 w-4 rounded-full border"
                       style={{ backgroundColor: `hsl(${theme.hsl})` }}
                     />
                     {theme.name}
                   </Button>
                 ))}
               </div>
-               <p className="text-sm text-muted-foreground pt-2">
+              <p className="text-sm text-muted-foreground pt-2">
                 {translations.settings.appearance.themeColor.description}
               </p>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="language-select">{translations.settings.appearance.language.label}</Label>
-               <Select value={language} onValueChange={handleLanguageChange}>
+              <Label htmlFor="language-select">
+                {translations.settings.appearance.language.label}
+              </Label>
+              <Select
+                value={selectedLanguage}
+                onValueChange={setSelectedLanguage}
+              >
                 <SelectTrigger id="language-select" className="w-[280px]">
                   <SelectValue placeholder="Select language" />
                 </SelectTrigger>
@@ -93,11 +119,13 @@ export default function SettingsPage() {
                   <SelectItem value="es">Spanish</SelectItem>
                 </SelectContent>
               </Select>
-               <p className="text-sm text-muted-foreground pt-2">
+              <p className="text-sm text-muted-foreground pt-2">
                 {translations.settings.appearance.language.description}
               </p>
             </div>
-             <Button>{translations.settings.savePreferences}</Button>
+            <Button onClick={handleSave}>
+              {translations.settings.savePreferences}
+            </Button>
           </CardContent>
         </Card>
       </div>
