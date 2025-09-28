@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, useFieldArray } from 'react-hook-form';
 import { z } from 'zod';
 
 import { Button } from '@/components/ui/button';
@@ -24,12 +24,12 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { useLanguage } from '@/context/language-context';
-import { Info } from 'lucide-react';
+import { Info, PlusCircle, Trash2 } from 'lucide-react';
 
 const formSchema = z.object({
   name: z.string().min(1, { message: 'Channel name is required.' }),
   description: z.string().optional(),
-  field1: z.string().optional(),
+  fields: z.array(z.object({ name: z.string().min(1, { message: 'Field name is required.' }) })).optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -42,8 +42,13 @@ export default function AddChannelPage() {
     defaultValues: {
       name: '',
       description: '',
-      field1: '',
+      fields: [{ name: '' }],
     },
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control: form.control,
+    name: 'fields',
   });
 
   function onSubmit(data: FormData) {
@@ -98,22 +103,55 @@ export default function AddChannelPage() {
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="field1"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{`${translations.addChannel.form.fields.fieldLabel} 1`}</FormLabel>
-                    <FormControl>
-                      <Input placeholder={`${translations.addChannel.form.fields.fieldLabel} 1`} {...field} />
-                    </FormControl>
-                    <FormDescription>
+              <div>
+                <FormLabel>{translations.addChannel.form.fields.label}</FormLabel>
+                <div className="space-y-4 pt-2">
+                  {fields.map((field, index) => (
+                    <FormField
+                      key={field.id}
+                      control={form.control}
+                      name={`fields.${index}.name`}
+                      render={({ field }) => (
+                        <FormItem>
+                          <div className="flex items-center gap-2">
+                            <FormControl>
+                              <Input 
+                                placeholder={`${translations.addChannel.form.fields.fieldLabel} ${index + 1}`} 
+                                {...field} 
+                              />
+                            </FormControl>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => remove(index)}
+                              disabled={fields.length <= 1}
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </div>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  ))}
+                </div>
+                 <FormDescription className="pt-2">
                       {translations.addChannel.help.field.description}
                     </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              </div>
+
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => append({ name: '' })}
+                disabled={fields.length >= 8}
+                className="gap-2"
+              >
+                <PlusCircle />
+                {translations.addChannel.form.fields.addField}
+              </Button>
+
 
               <Button type="submit">{translations.addChannel.form.button}</Button>
             </form>
