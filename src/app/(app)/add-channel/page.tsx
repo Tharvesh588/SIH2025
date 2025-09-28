@@ -3,6 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { z } from 'zod';
+import { useState, useTransition } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -24,7 +25,9 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { useLanguage } from '@/context/language-context';
-import { Info, PlusCircle, Trash2 } from 'lucide-react';
+import { Info, Loader2, PlusCircle, Trash2 } from 'lucide-react';
+import { handleAddChannel } from './actions';
+import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
   name: z.string().min(1, { message: 'Channel name is required.' }),
@@ -36,6 +39,8 @@ type FormData = z.infer<typeof formSchema>;
 
 export default function AddChannelPage() {
   const { translations } = useLanguage();
+  const [isPending, startTransition] = useTransition();
+  const { toast } = useToast();
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -52,8 +57,22 @@ export default function AddChannelPage() {
   });
 
   function onSubmit(data: FormData) {
-    console.log(data);
-    // Handle form submission
+    startTransition(async () => {
+      const result = await handleAddChannel(data);
+      if (result.success) {
+        toast({
+          title: 'Channel Saved',
+          description: 'Your new channel has been created successfully.',
+        });
+        form.reset();
+      } else {
+        toast({
+          variant: 'destructive',
+          title: translations.toast.error,
+          description: result.error,
+        });
+      }
+    });
   }
 
   return (
@@ -153,7 +172,10 @@ export default function AddChannelPage() {
               </Button>
 
 
-              <Button type="submit">{translations.addChannel.form.button}</Button>
+              <Button type="submit" disabled={isPending}>
+                {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {translations.addChannel.form.button}
+              </Button>
             </form>
           </Form>
         </CardContent>
