@@ -94,27 +94,28 @@ export default function VoiceQueryPage() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
+                        <SelectItem value="English">English</SelectItem>
+                        <SelectItem value="Hindi">Hindi</SelectItem>
+                        <SelectItem value="Tamil">Tamil</SelectItem>
+                        <SelectItem value="Telugu">Telugu</SelectItem>
+                        <SelectItem value="Malayalam">Malayalam</SelectItem>
+                        <SelectItem value="Kannada">Kannada</SelectItem>
+                        <SelectItem value="Santali">Santali</SelectItem>
                         <SelectItem value="Assamese">Assamese</SelectItem>
                         <SelectItem value="Bengali">Bengali</SelectItem>
                         <SelectItem value="Bodo">Bodo</SelectItem>
                         <SelectItem value="Dogri">Dogri</SelectItem>
                         <SelectItem value="Gujarati">Gujarati</SelectItem>
-                        <SelectItem value="Hindi">Hindi</SelectItem>
-                        <SelectItem value="Kannada">Kannada</SelectItem>
                         <SelectItem value="Kashmiri">Kashmiri</SelectItem>
                         <SelectItem value="Konkani">Konkani</SelectItem>
                         <SelectItem value="Maithili">Maithili</SelectItem>
-                        <SelectItem value="Malayalam">Malayalam</SelectItem>
                         <SelectItem value="Manipuri">Manipuri</SelectItem>
                         <SelectItem value="Marathi">Marathi</SelectItem>
                         <SelectItem value="Nepali">Nepali</SelectItem>
                         <SelectItem value="Odia">Odia</SelectItem>
                         <SelectItem value="Punjabi">Punjabi</SelectItem>
                         <SelectItem value="Sanskrit">Sanskrit</SelectItem>
-                        <SelectItem value="Santali">Santali</SelectItem>
                         <SelectItem value="Sindhi">Sindhi</SelectItem>
-                        <SelectItem value="Tamil">Tamil</SelectItem>
-                        <SelectItem value="Telugu">Telugu</SelectItem>
                         <SelectItem value="Urdu">Urdu</SelectItem>
                         <SelectItem value="Arabic">Arabic</SelectItem>
                         <SelectItem value="French">French</SelectItem>
