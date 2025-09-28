@@ -94,10 +94,15 @@ export default function VoiceQueryPage() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
+                        <SelectItem value="Arabic">Arabic</SelectItem>
+                        <SelectItem value="Bengali">Bengali</SelectItem>
+                        <SelectItem value="French">French</SelectItem>
                         <SelectItem value="Hindi">Hindi</SelectItem>
+                        <SelectItem value="Mandarin">Mandarin</SelectItem>
+                        <SelectItem value="Portuguese">Portuguese</SelectItem>
+                        <SelectItem value="Russian">Russian</SelectItem>
                         <SelectItem value="Spanish">Spanish</SelectItem>
                         <SelectItem value="Swahili">Swahili</SelectItem>
-                        <SelectItem value="Bengali">Bengali</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
