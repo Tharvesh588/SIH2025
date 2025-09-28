@@ -200,6 +200,16 @@
         "title": "Preferences Saved",
         "description": "Your new settings have been applied."
       }
+    },
+    "profile": {
+      "description": "View and edit your profile information.",
+      "title": "Profile Information",
+      "content": "Profile page content will be available soon."
+    },
+    "billing": {
+      "description": "Manage your billing and subscription details.",
+      "title": "Billing Details",
+      "content": "Billing page content will be available soon."
     }
   },
   "hi": {
@@ -402,6 +412,16 @@
         "title": "वरीयताएँ सहेजी गईं",
         "description": "आपकी नई सेटिंग्स लागू कर दी गई हैं।"
       }
+    },
+    "profile": {
+      "description": "अपनी प्रोफ़ाइल जानकारी देखें और संपादित करें।",
+      "title": "प्रोफ़ाइल जानकारी",
+      "content": "प्रोफ़ाइल पृष्ठ की सामग्री जल्द ही उपलब्ध होगी।"
+    },
+    "billing": {
+      "description": "अपनी बिलिंग और सदस्यता विवरण प्रबंधित करें।",
+      "title": "बिलिंग विवरण",
+      "content": "बिलिंग पृष्ठ की सामग्री जल्द ही उपलब्ध होगी।"
     }
   },
   "ta": {
@@ -604,6 +624,16 @@
         "title": "விருப்பங்கள் சேமிக்கப்பட்டன",
         "description": "உங்கள் புதிய அமைப்புகள் பயன்படுத்தப்பட்டன."
       }
+    },
+    "profile": {
+      "description": "உங்கள் சுயவிவரத் தகவலைப் பார்த்து திருத்தவும்.",
+      "title": "சுயவிவரத் தகவல்",
+      "content": "சுயவிவரப் பக்க உள்ளடக்கம் விரைவில் கிடைக்கும்."
+    },
+    "billing": {
+      "description": "உங்கள் பில்லிங் மற்றும் சந்தா விவரங்களை நிர்வகிக்கவும்.",
+      "title": "பில்லிங் விவரங்கள்",
+      "content": "பில்லிங் பக்க உள்ளடக்கம் விரைவில் கிடைக்கும்."
     }
   },
   "te": {
@@ -806,6 +836,16 @@
         "title": "ప్రాధాన్యతలు సేవ్ చేయబడ్డాయి",
         "description": "మీ కొత్త సెట్టింగ్‌లు వర్తింపజేయబడ్డాయి."
       }
+    },
+    "profile": {
+      "description": "మీ ప్రొఫైల్ సమాచారాన్ని వీక్షించండి మరియు సవరించండి.",
+      "title": "ప్రొఫైల్ సమాచారం",
+      "content": "ప్రొఫైల్ పేజీ కంటెంట్ త్వరలో అందుబాటులో ఉంటుంది."
+    },
+    "billing": {
+      "description": "మీ బిల్లింగ్ మరియు చందా వివరాలను నిర్వహించండి.",
+      "title": "బిల్లింగ్ వివరాలు",
+      "content": "బిల్లింగ్ పేజీ కంటెంట్ త్వరలో అందుబాటులో ఉంటుంది."
     }
   },
   "es": {
@@ -1008,6 +1048,16 @@
         "title": "Preferencias Guardadas",
         "description": "Sus nuevas configuraciones han sido aplicadas."
       }
+    },
+    "profile": {
+      "description": "Ver y editar la información de su perfil.",
+      "title": "Información del Perfil",
+      "content": "El contenido de la página de perfil estará disponible pronto."
+    },
+    "billing": {
+      "description": "Administre sus detalles de facturación y suscripción.",
+      "title": "Detalles de Facturación",
+      "content": "El contenido de la página de facturación estará disponible pronto."
     }
   }
 }
