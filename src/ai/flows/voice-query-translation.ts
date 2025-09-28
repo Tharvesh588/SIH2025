@@ -19,39 +19,33 @@ const VoiceQueryTranslationInputSchema = z.object({
 export type VoiceQueryTranslationInput = z.infer<typeof VoiceQueryTranslationInputSchema>;
 
 const VoiceQueryTranslationOutputSchema = z.object({
-  translatedQuery: z.string().describe('The translated query in English.'),
-  cropRecommendation: z.string().describe('The crop recommendation in the local language.'),
+  translatedQuery: z
+    .string()
+    .describe('The original query, translated into English.'),
+  cropRecommendation: z
+    .string()
+    .describe('The crop recommendation, translated back into the local language.'),
 });
 export type VoiceQueryTranslationOutput = z.infer<typeof VoiceQueryTranslationOutputSchema>;
 
-export async function voiceQueryTranslation(input: VoiceQueryTranslationInput): Promise<VoiceQueryTranslationOutput> {
+export async function voiceQueryTranslation(
+  input: VoiceQueryTranslationInput
+): Promise<VoiceQueryTranslationOutput> {
   return voiceQueryTranslationFlow(input);
 }
 
-const translationPrompt = ai.definePrompt({
-  name: 'translationPrompt',
+const voiceQueryTranslationPrompt = ai.definePrompt({
+  name: 'voiceQueryTranslationPrompt',
   input: {schema: VoiceQueryTranslationInputSchema},
-  output: {schema: z.object({translatedQuery: z.string()})},
-  prompt: `Translate the following query from {{localLanguage}} to English:\n\n{{voiceQuery}}`,
-});
+  output: {schema: VoiceQueryTranslationOutputSchema},
+  prompt: `You are an agricultural expert. A user is asking for a crop recommendation in their local language.
 
-const cropRecommendationPrompt = ai.definePrompt({
-  name: 'cropRecommendationPrompt',
-  input: {schema: z.object({translatedQuery: z.string()})},
-  output: {schema: z.object({cropRecommendation: z.string()})},
-  prompt: `Based on the following query: {{translatedQuery}}, recommend a suitable crop.`,
-});
+1.  Translate the user's query from '{{localLanguage}}' to English.
+2.  Based on the translated query, provide a suitable crop recommendation in English.
+3.  Translate the crop recommendation back into '{{localLanguage}}'.
+4.  Return both the English translation of the query and the localized crop recommendation.
 
-const backTranslationPrompt = ai.definePrompt({
-  name: 'backTranslationPrompt',
-  input: {
-    schema: z.object({
-      cropRecommendation: z.string(),
-      localLanguage: z.string(),
-    }),
-  },
-  output: {schema: z.object({cropRecommendation: z.string()})},
-  prompt: `Translate the following crop recommendation from English to {{localLanguage}}:\n\n{{cropRecommendation}}`,
+User Query ({{localLanguage}}): "{{voiceQuery}}"`,
 });
 
 const voiceQueryTranslationFlow = ai.defineFlow(
@@ -60,22 +54,8 @@ const voiceQueryTranslationFlow = ai.defineFlow(
     inputSchema: VoiceQueryTranslationInputSchema,
     outputSchema: VoiceQueryTranslationOutputSchema,
   },
-  async input => {
-    const {
-      output: {translatedQuery},
-    } = await translationPrompt(input);
-
-    const {
-      output: {cropRecommendation},
-    } = await cropRecommendationPrompt({translatedQuery});
-
-    const {
-      output: {cropRecommendation: localizedRecommendation},
-    } = await backTranslationPrompt({
-      cropRecommendation,
-      localLanguage: input.localLanguage,
-    });
-
-    return {translatedQuery, cropRecommendation: localizedRecommendation!};
+  async (input) => {
+    const {output} = await voiceQueryTranslationPrompt(input);
+    return output!;
   }
 );
