@@ -10,7 +10,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const WeatherForecastInputSchema = z.object({
+const WeatherForecastInputSchema = z.object({
   latitude: z.number().describe('The latitude for the forecast.'),
   longitude: z.number().describe('The longitude for the forecast.'),
 });
@@ -24,7 +24,7 @@ const DailyForecastSchema = z.object({
 });
 export type DailyForecast = z.infer<typeof DailyForecastSchema>;
 
-export const WeatherForecastOutputSchema = z.object({
+const WeatherForecastOutputSchema = z.object({
   forecast: z.array(DailyForecastSchema).length(5).describe('A 5-day weather forecast.'),
 });
 export type WeatherForecastOutput = z.infer<typeof WeatherForecastOutputSchema>;
