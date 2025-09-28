@@ -7,6 +7,13 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
+import {
   AreaChart,
   ArrowRight,
   Cloudy,
@@ -23,6 +30,8 @@ const weatherForecast = [
   { day: 'Today', Icon: Sun, temp: '28°C' },
   { day: 'Tomorrow', Icon: Cloudy, temp: '25°C' },
   { day: 'Friday', Icon: Sun, temp: '30°C' },
+  { day: 'Saturday', Icon: Cloudy, temp: '26°C' },
+  { day: 'Sunday', Icon: Sun, temp: '29°C' },
 ];
 
 export default async function DashboardPage() {
@@ -49,18 +58,29 @@ export default async function DashboardPage() {
             <CardDescription>{translations.dashboard.weather.description}</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="flex justify-between space-x-4">
-              {weatherForecast.map(({ day, Icon, temp }) => (
-                <div
-                  key={day}
-                  className="flex flex-col items-center space-y-1 rounded-lg bg-secondary/50 p-4 flex-1"
-                >
-                  <span className="text-sm text-muted-foreground">{day}</span>
-                  <Icon className="h-8 w-8 text-accent" />
-                  <span className="font-bold">{temp}</span>
-                </div>
-              ))}
-            </div>
+             <Carousel
+              opts={{
+                align: 'start',
+                loop: true,
+              }}
+              className="w-full max-w-xs mx-auto"
+            >
+              <CarouselContent>
+                {weatherForecast.map(({ day, Icon, temp }) => (
+                  <CarouselItem key={day} className="basis-1/2 md:basis-1/3">
+                    <div className="p-1">
+                      <div className="flex flex-col items-center space-y-1 rounded-lg bg-secondary/50 p-4">
+                        <span className="text-sm text-muted-foreground">{day}</span>
+                        <Icon className="h-8 w-8 text-accent" />
+                        <span className="font-bold">{temp}</span>
+                      </div>
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious />
+              <CarouselNext />
+            </Carousel>
             <div className="mt-4 flex items-center text-sm text-muted-foreground">
               <Wind className="mr-2 h-4 w-4" />
               <span>{translations.dashboard.weather.wind}</span>
