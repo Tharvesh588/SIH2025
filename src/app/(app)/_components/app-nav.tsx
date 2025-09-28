@@ -6,7 +6,6 @@ import {
   FlaskConical,
   Languages,
   LayoutDashboard,
-  Settings,
   Sprout,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -49,11 +48,6 @@ export function AppNav() {
       href: '/voice-query',
       icon: Languages,
       label: translations.navigation.voiceQuery,
-    },
-    {
-      href: '/settings',
-      icon: Settings,
-      label: translations.navigation.settings,
     },
   ];
 
