@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm, useFieldArray } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
 import { Button } from '@/components/ui/button';
@@ -16,7 +16,6 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Checkbox } from '@/components/ui/checkbox';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
   Accordion,
@@ -30,10 +29,7 @@ import { Info } from 'lucide-react';
 const formSchema = z.object({
   name: z.string().min(1, { message: 'Channel name is required.' }),
   description: z.string().optional(),
-  fields: z.array(z.object({
-    enabled: z.boolean(),
-    label: z.string(),
-  })).max(8),
+  field1: z.string().optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -46,13 +42,8 @@ export default function AddChannelPage() {
     defaultValues: {
       name: '',
       description: '',
-      fields: Array(8).fill(0).map(() => ({ enabled: false, label: '' })),
+      field1: '',
     },
-  });
-  
-  const { fields } = useFieldArray({
-    control: form.control,
-    name: 'fields',
   });
 
   function onSubmit(data: FormData) {
@@ -107,41 +98,22 @@ export default function AddChannelPage() {
                 )}
               />
 
-              <div className="space-y-4">
-                <FormLabel>{translations.addChannel.form.fields.label}</FormLabel>
-                {fields.map((field, index) => (
-                  <FormField
-                    key={field.id}
-                    control={form.control}
-                    name={`fields.${index}`}
-                    render={({ field: fieldProps }) => (
-                      <FormItem className="flex flex-row items-center space-x-3 space-y-0 rounded-md border p-4">
-                         <FormControl>
-                          <Checkbox
-                            checked={fieldProps.value.enabled}
-                            onCheckedChange={(checked) => {
-                              form.setValue(`fields.${index}.enabled`, !!checked);
-                              if (!checked) {
-                                form.setValue(`fields.${index}.label`, '');
-                              }
-                            }}
-                          />
-                        </FormControl>
-                        <div className="grid w-full gap-1.5">
-                          <FormLabel className="flex items-center gap-2">
-                            {`${translations.addChannel.form.fields.fieldLabel} ${index + 1}`}
-                          </FormLabel>
-                          <Input
-                            placeholder={`${translations.addChannel.form.fields.fieldLabel} ${index + 1}`}
-                            {...form.register(`fields.${index}.label`)}
-                            disabled={!form.watch(`fields.${index}.enabled`)}
-                          />
-                        </div>
-                      </FormItem>
-                    )}
-                  />
-                ))}
-              </div>
+              <FormField
+                control={form.control}
+                name="field1"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{`${translations.addChannel.form.fields.fieldLabel} 1`}</FormLabel>
+                    <FormControl>
+                      <Input placeholder={`${translations.addChannel.form.fields.fieldLabel} 1`} {...field} />
+                    </FormControl>
+                    <FormDescription>
+                      {translations.addChannel.help.field.description}
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
               <Button type="submit">{translations.addChannel.form.button}</Button>
             </form>

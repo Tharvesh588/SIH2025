@@ -181,8 +181,8 @@
           "description": "Enter a description of the channel."
         },
         "field": {
-          "label": "Field #",
-          "description": "Check the box to enable the field, and enter a field name. Each channel can have up to 8 fields."
+          "label": "Field 1",
+          "description": "Enter a field name. Each channel can have one field."
         }
       }
     },
@@ -393,8 +393,8 @@
           "description": "चैनल का विवरण दर्ज करें।"
         },
         "field": {
-          "label": "क्षेत्र #",
-          "description": "फ़ील्ड को सक्षम करने के लिए बॉक्स को चेक करें, और एक फ़ील्ड नाम दर्ज करें। प्रत्येक चैनल में 8 फ़ील्ड तक हो सकते हैं।"
+          "label": "क्षेत्र 1",
+          "description": "एक फ़ील्ड नाम दर्ज करें। प्रत्येक चैनल में एक फ़ील्ड हो सकता है।"
         }
       }
     },
@@ -605,8 +605,8 @@
           "description": "சேனலின் விளக்கத்தை உள்ளிடவும்."
         },
         "field": {
-          "label": "புலம் #",
-          "description": "புலத்தை இயக்க பெட்டியை சரிபார்க்கவும், மேலும் ஒரு புல பெயரை உள்ளிடவும். ஒவ்வொரு சேனலும் 8 புலங்கள் வரை இருக்கலாம்."
+          "label": "புலம் 1",
+          "description": "ஒரு புல பெயரை உள்ளிடவும். ஒவ்வொரு சேனலும் ஒரு புலம் இருக்கலாம்."
         }
       }
     },
@@ -817,8 +817,8 @@
           "description": "ఛానెల్ యొక్క వివరణను నమోదు చేయండి."
         },
         "field": {
-          "label": "ఫీల్డ్ #",
-          "description": "ఫీల్డ్‌ను ప్రారంభించడానికి పెట్టెను చెక్ చేయండి మరియు ఫీల్డ్ పేరును నమోదు చేయండి. ప్రతి ఛానెల్ 8 ఫీల్డ్‌ల వరకు కలిగి ఉంటుంది."
+          "label": "ఫీల్డ్ 1",
+          "description": "ఒక ఫీల్డ్ పేరును నమోదు చేయండి. ప్రతి ఛానెల్ ఒక ఫీల్డ్‌ను కలిగి ఉంటుంది."
         }
       }
     },
@@ -1029,8 +1029,8 @@
           "description": "Ingrese una descripción del canal."
         },
         "field": {
-          "label": "Campo #",
-          "description": "Marque la casilla para habilitar el campo e ingrese un nombre de campo. Cada canal puede tener hasta 8 campos."
+          "label": "Campo 1",
+          "description": "Ingrese un nombre de campo. Cada canal puede tener un campo."
         }
       }
     },
