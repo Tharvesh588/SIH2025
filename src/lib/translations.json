@@ -1,0 +1,114 @@
+{
+  "en": {
+    "dashboard": {
+      "welcome": "Welcome back, Farmer!",
+      "description": "Here's an overview of your farm's status and opportunities.",
+      "weather": {
+        "title": "Weather Forecast",
+        "description": "Next 3 days forecast",
+        "wind": "Wind: 12 km/h"
+      },
+      "cropRec": {
+        "title": "Smart Crop Recommendations",
+        "description": "Get AI-powered suggestions for your next planting season.",
+        "body": "Find the perfect crops based on your soil, local weather, and market demand to maximize your yield and profits.",
+        "button": "Get Recommendations"
+      },
+      "soilAnalysis": {
+        "title": "Latest Soil Analysis",
+        "description": "Summary from your last soil sample.",
+        "phLevel": "pH Level",
+        "optimal": "Optimal",
+        "nitrogen": "Nitrogen",
+        "high": "High",
+        "organicMatter": "Organic Matter",
+        "good": "Good",
+        "button": "View Full Report"
+      },
+      "marketTrends": {
+        "title": "Market Trends",
+        "description": "Current demand for key crops.",
+        "wheat": "Wheat",
+        "highDemand": "High Demand",
+        "corn": "Corn",
+        "stable": "Stable",
+        "soybeans": "Soybeans",
+        "lowDemand": "Low Demand",
+        "button": "Explore Market"
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Customize your application experience.",
+      "appearance": {
+        "title": "Appearance",
+        "description": "Adjust the look and feel of the app.",
+        "themeColor": {
+          "label": "Theme Color",
+          "description": "Select your preferred theme color."
+        },
+        "language": {
+          "label": "Language",
+          "description": "Choose the language for the application interface."
+        }
+      },
+      "savePreferences": "Save Preferences"
+    }
+  },
+  "hi": {
+    "dashboard": {
+      "welcome": "वापसी पर स्वागत है, किसान!",
+      "description": "यहाँ आपके खेत की स्थिति और अवसरों का अवलोकन है।",
+      "weather": {
+        "title": "मौसम पूर्वानुमान",
+        "description": "अगले 3 दिनों का पूर्वानुमान",
+        "wind": "हवा: 12 किमी/घंटा"
+      },
+      "cropRec": {
+        "title": "स्मार्ट फसल सिफारिशें",
+        "description": "अपने अगले रोपण मौसम के लिए AI-संचालित सुझाव प्राप्त करें।",
+        "body": "अपनी मिट्टी, स्थानीय मौसम और बाजार की मांग के आधार पर सही फसलें खोजें ताकि आपकी उपज और मुनाफा अधिकतम हो सके।",
+        "button": "सिफारिशें प्राप्त करें"
+      },
+      "soilAnalysis": {
+        "title": "नवीनतम मृदा विश्लेषण",
+        "description": "आपके पिछले मिट्टी के नमूने का सारांश।",
+        "phLevel": "पीएच स्तर",
+        "optimal": "इष्टतम",
+        "nitrogen": "नाइट्रोजन",
+        "high": "उच्च",
+        "organicMatter": "जैविक पदार्थ",
+        "good": "अच्छा",
+        "button": "पूरी रिपोर्ट देखें"
+      },
+      "marketTrends": {
+        "title": "बाजार के रुझान",
+        "description": "प्रमुख फसलों की वर्तमान मांग।",
+        "wheat": "गेहूं",
+        "highDemand": "उच्च मांग",
+        "corn": "मक्का",
+        "stable": "स्थिर",
+        "soybeans": "सोयाबीन",
+        "lowDemand": "कम मांग",
+        "button": "बाजार का अन्वेषण करें"
+      }
+    },
+    "settings": {
+      "title": "सेटिंग्स",
+      "description": "अपने एप्लिकेशन अनुभव को अनुकूलित करें।",
+      "appearance": {
+        "title": "दिखावट",
+        "description": "ऐप के रंग-रूप को समायोजित करें।",
+        "themeColor": {
+          "label": "थीम का रंग",
+          "description": "अपना पसंदीदा थीम रंग चुनें।"
+        },
+        "language": {
+          "label": "भाषा",
+          "description": "एप्लिकेशन इंटरफ़ेस के लिए भाषा चुनें।"
+        }
+      },
+      "savePreferences": "वरीयताएँ सहेजें"
+    }
+  }
+}

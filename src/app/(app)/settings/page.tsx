@@ -16,12 +16,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
-import { Paintbrush } from 'lucide-react';
-import { Metadata } from 'next';
-
-// export const metadata: Metadata = {
-//   title: 'Settings',
-// };
+import { useLanguage } from '@/context/language-context';
 
 const themeColors = [
   { name: 'Green', value: 'green', hsl: '120 60% 40%' },
@@ -32,33 +27,38 @@ const themeColors = [
 ];
 
 export default function SettingsPage() {
+  const { language, setLanguage, translations } = useLanguage();
 
   const handleThemeChange = (hsl: string) => {
     document.documentElement.style.setProperty('--primary', hsl);
+  };
+
+  const handleLanguageChange = (lang: string) => {
+    setLanguage(lang);
   };
 
   return (
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="font-headline text-3xl font-bold tracking-tight">
-          Settings
+          {translations.settings.title}
         </h1>
         <p className="text-muted-foreground">
-          Customize your application experience.
+          {translations.settings.description}
         </p>
       </div>
 
       <div className="grid gap-6">
         <Card>
           <CardHeader>
-            <CardTitle>Appearance</CardTitle>
+            <CardTitle>{translations.settings.appearance.title}</CardTitle>
             <CardDescription>
-              Adjust the look and feel of the app.
+              {translations.settings.appearance.description}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="space-y-2">
-              <Label>Theme Color</Label>
+              <Label>{translations.settings.appearance.themeColor.label}</Label>
               <div className="flex items-center gap-2">
                 {themeColors.map((theme) => (
                   <Button
@@ -76,12 +76,12 @@ export default function SettingsPage() {
                 ))}
               </div>
                <p className="text-sm text-muted-foreground pt-2">
-                Select your preferred theme color.
+                {translations.settings.appearance.themeColor.description}
               </p>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="language-select">Language</Label>
-               <Select defaultValue="en">
+              <Label htmlFor="language-select">{translations.settings.appearance.language.label}</Label>
+               <Select value={language} onValueChange={handleLanguageChange}>
                 <SelectTrigger id="language-select" className="w-[280px]">
                   <SelectValue placeholder="Select language" />
                 </SelectTrigger>
@@ -94,10 +94,10 @@ export default function SettingsPage() {
                 </SelectContent>
               </Select>
                <p className="text-sm text-muted-foreground pt-2">
-                Choose the language for the application interface.
+                {translations.settings.appearance.language.description}
               </p>
             </div>
-             <Button>Save Preferences</Button>
+             <Button>{translations.settings.savePreferences}</Button>
           </CardContent>
         </Card>
       </div>

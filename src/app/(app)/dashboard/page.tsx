@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Card,
   CardContent,
@@ -16,11 +18,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: 'Dashboard',
-};
+import { useLanguage } from '@/context/language-context';
 
 const weatherForecast = [
   { day: 'Today', Icon: Sun, temp: '28°C' },
@@ -29,14 +27,16 @@ const weatherForecast = [
 ];
 
 export default function DashboardPage() {
+  const { translations } = useLanguage();
+
   return (
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="font-headline text-3xl font-bold tracking-tight">
-          Welcome back, Farmer!
+          {translations.dashboard.welcome}
         </h1>
         <p className="text-muted-foreground">
-          Here's an overview of your farm's status and opportunities.
+          {translations.dashboard.description}
         </p>
       </div>
 
@@ -45,9 +45,9 @@ export default function DashboardPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Cloudy className="h-6 w-6" />
-              Weather Forecast
+              {translations.dashboard.weather.title}
             </CardTitle>
-            <CardDescription>Next 3 days forecast</CardDescription>
+            <CardDescription>{translations.dashboard.weather.description}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex justify-between space-x-4">
@@ -64,7 +64,7 @@ export default function DashboardPage() {
             </div>
             <div className="mt-4 flex items-center text-sm text-muted-foreground">
               <Wind className="mr-2 h-4 w-4" />
-              <span>Wind: 12 km/h</span>
+              <span>{translations.dashboard.weather.wind}</span>
             </div>
           </CardContent>
         </Card>
@@ -73,20 +73,19 @@ export default function DashboardPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Sprout className="h-6 w-6" />
-              Smart Crop Recommendations
+              {translations.dashboard.cropRec.title}
             </CardTitle>
             <CardDescription>
-              Get AI-powered suggestions for your next planting season.
+              {translations.dashboard.cropRec.description}
             </CardDescription>
           </CardHeader>
           <CardContent className="flex-grow flex flex-col justify-center items-start">
             <p className="mb-4">
-              Find the perfect crops based on your soil, local weather, and
-              market demand to maximize your yield and profits.
+              {translations.dashboard.cropRec.body}
             </p>
             <Button asChild>
               <Link href="/crop-recommendation">
-                Get Recommendations <ArrowRight className="ml-2 h-4 w-4" />
+                {translations.dashboard.cropRec.button} <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
           </CardContent>
@@ -96,27 +95,27 @@ export default function DashboardPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <FlaskConical className="h-6 w-6" />
-              Latest Soil Analysis
+              {translations.dashboard.soilAnalysis.title}
             </CardTitle>
-            <CardDescription>Summary from your last soil sample.</CardDescription>
+            <CardDescription>{translations.dashboard.soilAnalysis.description}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
               <div className="flex justify-between">
-                <span>pH Level:</span>
-                <span className="font-semibold">6.8 (Optimal)</span>
+                <span>{translations.dashboard.soilAnalysis.phLevel}:</span>
+                <span className="font-semibold">6.8 ({translations.dashboard.soilAnalysis.optimal})</span>
               </div>
               <div className="flex justify-between">
-                <span>Nitrogen:</span>
-                <span className="font-semibold">High</span>
+                <span>{translations.dashboard.soilAnalysis.nitrogen}:</span>
+                <span className="font-semibold">{translations.dashboard.soilAnalysis.high}</span>
               </div>
               <div className="flex justify-between">
-                <span>Organic Matter:</span>
-                <span className="font-semibold">2.5% (Good)</span>
+                <span>{translations.dashboard.soilAnalysis.organicMatter}:</span>
+                <span className="font-semibold">2.5% ({translations.dashboard.soilAnalysis.good})</span>
               </div>
             </div>
             <Button variant="outline" size="sm" className="mt-4 w-full" asChild>
-              <Link href="/soil-analysis">View Full Report</Link>
+              <Link href="/soil-analysis">{translations.dashboard.soilAnalysis.button}</Link>
             </Button>
           </CardContent>
         </Card>
@@ -125,29 +124,29 @@ export default function DashboardPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <AreaChart className="h-6 w-6" />
-              Market Trends
+              {translations.dashboard.marketTrends.title}
             </CardTitle>
-            <CardDescription>Current demand for key crops.</CardDescription>
+            <CardDescription>{translations.dashboard.marketTrends.description}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
               <div className="flex justify-between">
-                <span>Wheat:</span>
-                <span className="font-semibold text-primary">High Demand</span>
+                <span>{translations.dashboard.marketTrends.wheat}:</span>
+                <span className="font-semibold text-primary">{translations.dashboard.marketTrends.highDemand}</span>
               </div>
               <div className="flex justify-between">
-                <span>Corn:</span>
+                <span>{translations.dashboard.marketTrends.corn}:</span>
                 <span className="font-semibold text-amber-600">
-                  Stable
+                  {translations.dashboard.marketTrends.stable}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span>Soybeans:</span>
-                 <span className="font-semibold text-destructive">Low Demand</span>
+                <span>{translations.dashboard.marketTrends.soybeans}:</span>
+                 <span className="font-semibold text-destructive">{translations.dashboard.marketTrends.lowDemand}</span>
               </div>
             </div>
             <Button variant="outline" size="sm" className="mt-4 w-full" asChild>
-              <Link href="/market-analysis">Explore Market</Link>
+              <Link href="/market-analysis">{translations.dashboard.marketTrends.button}</Link>
             </Button>
           </CardContent>
         </Card>
