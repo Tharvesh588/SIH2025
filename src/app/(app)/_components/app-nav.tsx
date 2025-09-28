@@ -6,6 +6,7 @@ import {
   FlaskConical,
   Languages,
   LayoutDashboard,
+  Settings,
   Sprout,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -44,6 +45,11 @@ const navItems = [
     icon: Languages,
     label: 'Voice Query',
   },
+  {
+    href: '/settings',
+    icon: Settings,
+    label: 'Settings',
+  },
 ];
 
 export function AppNav() {
@@ -56,7 +62,7 @@ export function AppNav() {
           <SidebarMenuItem key={item.href}>
             <Link href={item.href} className="w-full">
               <SidebarMenuButton
-                isActive={pathname === item.href}
+                isActive={pathname.startsWith(item.href)}
                 className={cn('w-full justify-start')}
                 tooltip={item.label}
               >
