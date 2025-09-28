@@ -6,6 +6,7 @@ import {
   FlaskConical,
   Languages,
   LayoutDashboard,
+  PlusCircle,
   Sprout,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -48,6 +49,11 @@ export function AppNav() {
       href: '/voice-query',
       icon: Languages,
       label: translations.navigation.voiceQuery,
+    },
+    {
+      href: '/add-channel',
+      icon: PlusCircle,
+      label: translations.navigation.addChannel,
     },
   ];
 

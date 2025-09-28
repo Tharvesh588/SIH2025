@@ -7,7 +7,8 @@
       "cropRecommendation": "Crop Recommendation",
       "marketAnalysis": "Market Analysis",
       "voiceQuery": "Voice Query",
-      "settings": "Settings"
+      "settings": "Settings",
+      "addChannel": "Add Channel"
     },
     "dashboard": {
       "welcome": "Welcome back, Farmer!",
@@ -150,6 +151,41 @@
       },
       "savePreferences": "Save Preferences"
     },
+    "addChannel": {
+      "title": "New Channel",
+      "description": "Create a new channel to store and visualize your sensor data.",
+      "form": {
+        "name": {
+          "label": "Name",
+          "placeholder": "Enter a unique name for the channel"
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Enter a description for the channel"
+        },
+        "fields": {
+          "label": "Channel Fields",
+          "fieldLabel": "Field"
+        },
+        "button": "Save Channel"
+      },
+      "help": {
+        "title": "Channel Settings Help",
+        "description": "Channels store all the data that your application collects. Each channel can have up to 8 fields for data, plus additional fields for location and status.",
+        "channelName": {
+          "label": "Channel Name",
+          "description": "Enter a unique name for the channel."
+        },
+        "descriptionLabel": {
+          "label": "Description",
+          "description": "Enter a description of the channel."
+        },
+        "field": {
+          "label": "Field #",
+          "description": "Check the box to enable the field, and enter a field name. Each channel can have up to 8 fields."
+        }
+      }
+    },
     "userNav": {
       "name": "Farmer",
       "email": "farmer@terramind.dev",
@@ -173,7 +209,8 @@
       "cropRecommendation": "फसल सिफारिश",
       "marketAnalysis": "बाजार विश्लेषण",
       "voiceQuery": "ध्वनि प्रश्न",
-      "settings": "सेटिंग्स"
+      "settings": "सेटिंग्स",
+      "addChannel": "चैनल जोड़ें"
     },
     "dashboard": {
       "welcome": "वापसी पर स्वागत है, किसान!",
@@ -316,6 +353,41 @@
       },
       "savePreferences": "वरीयताएँ सहेजें"
     },
+    "addChannel": {
+      "title": "नया चैनल",
+      "description": "अपने सेंसर डेटा को संग्रहीत और देखने के लिए एक नया चैनल बनाएं।",
+      "form": {
+        "name": {
+          "label": "नाम",
+          "placeholder": "चैनल के लिए एक अनूठा नाम दर्ज करें"
+        },
+        "description": {
+          "label": "विवरण",
+          "placeholder": "चैनल के लिए एक विवरण दर्ज करें"
+        },
+        "fields": {
+          "label": "चैनल फ़ील्ड",
+          "fieldLabel": "क्षेत्र"
+        },
+        "button": "चैनल सहेजें"
+      },
+      "help": {
+        "title": "चैनल सेटिंग्स सहायता",
+        "description": "चैनल आपके एप्लिकेशन द्वारा एकत्र किए गए सभी डेटा को संग्रहीत करते हैं। प्रत्येक चैनल में डेटा के लिए 8 फ़ील्ड तक हो सकते हैं, साथ ही स्थान और स्थिति के लिए अतिरिक्त फ़ील्ड भी हो सकते हैं।",
+        "channelName": {
+          "label": "चैनल का नाम",
+          "description": "चैनल के लिए एक अनूठा नाम दर्ज करें।"
+        },
+        "descriptionLabel": {
+          "label": "विवरण",
+          "description": "चैनल का विवरण दर्ज करें।"
+        },
+        "field": {
+          "label": "क्षेत्र #",
+          "description": "फ़ील्ड को सक्षम करने के लिए बॉक्स को चेक करें, और एक फ़ील्ड नाम दर्ज करें। प्रत्येक चैनल में 8 फ़ील्ड तक हो सकते हैं।"
+        }
+      }
+    },
     "userNav": {
       "name": "किसान",
       "email": "farmer@terramind.dev",
@@ -339,7 +411,8 @@
       "cropRecommendation": "பயிர் பரிந்துரை",
       "marketAnalysis": "சந்தை பகுப்பாய்வு",
       "voiceQuery": "குரல் வழி கேள்வி",
-      "settings": "அமைப்புகள்"
+      "settings": "அமைப்புகள்",
+      "addChannel": "சேனலைச் சேர்"
     },
     "dashboard": {
       "welcome": "மீண்டும் வருக, விவசாயி!",
@@ -482,6 +555,41 @@
       },
       "savePreferences": "விருப்பங்களைச் சேமி"
     },
+    "addChannel": {
+      "title": "புதிய சேனல்",
+      "description": "உங்கள் சென்சார் தரவைச் சேமித்து காட்சிப்படுத்த ஒரு புதிய சேனலை உருவாக்கவும்.",
+      "form": {
+        "name": {
+          "label": "பெயர்",
+          "placeholder": "சேனலுக்கு ஒரு தனிப்பட்ட பெயரை உள்ளிடவும்"
+        },
+        "description": {
+          "label": "விளக்கம்",
+          "placeholder": "சேனலுக்கு ஒரு விளக்கத்தை உள்ளிடவும்"
+        },
+        "fields": {
+          "label": "சேனல் புலங்கள்",
+          "fieldLabel": "புலம்"
+        },
+        "button": "சேனலைச் சேமி"
+      },
+      "help": {
+        "title": "சேனல் அமைப்புகள் உதவி",
+        "description": "சேனல்கள் உங்கள் பயன்பாடு சேகரிக்கும் எல்லா தரவையும் சேமிக்கின்றன. ஒவ்வொரு சேனலும் தரவுக்காக 8 புலங்கள் வரை இருக்கலாம், மேலும் இருப்பிடம் மற்றும் நிலைக்கான கூடுதல் புலங்களும் இருக்கலாம்.",
+        "channelName": {
+          "label": "சேனல் பெயர்",
+          "description": "சேனலுக்கு ஒரு தனிப்பட்ட பெயரை உள்ளிடவும்."
+        },
+        "descriptionLabel": {
+          "label": "விளக்கம்",
+          "description": "சேனலின் விளக்கத்தை உள்ளிடவும்."
+        },
+        "field": {
+          "label": "புலம் #",
+          "description": "புலத்தை இயக்க பெட்டியை சரிபார்க்கவும், மேலும் ஒரு புல பெயரை உள்ளிடவும். ஒவ்வொரு சேனலும் 8 புலங்கள் வரை இருக்கலாம்."
+        }
+      }
+    },
     "userNav": {
       "name": "விவசாயி",
       "email": "farmer@terramind.dev",
@@ -505,7 +613,8 @@
       "cropRecommendation": "పంట సిఫార్సు",
       "marketAnalysis": "మార్కెట్ విశ్లేషణ",
       "voiceQuery": "వాయిస్ క్వెరీ",
-      "settings": "సెట్టింగ్‌లు"
+      "settings": "సెట్టింగ్‌లు",
+      "addChannel": "ఛానెల్ జోడించు"
     },
     "dashboard": {
       "welcome": "తిరిగి స్వాగతం, రైతు!",
@@ -648,6 +757,41 @@
       },
       "savePreferences": "ప్రాధాన్యతలను సేవ్ చేయండి"
     },
+    "addChannel": {
+      "title": "కొత్త ఛానెల్",
+      "description": "మీ సెన్సార్ డేటాను నిల్వ చేయడానికి మరియు దృశ్యమానం చేయడానికి కొత్త ఛానెల్‌ను సృష్టించండి.",
+      "form": {
+        "name": {
+          "label": "పేరు",
+          "placeholder": "ఛానెల్ కోసం ఒక ప్రత్యేకమైన పేరును నమోదు చేయండి"
+        },
+        "description": {
+          "label": "వివరణ",
+          "placeholder": "ఛానెల్ కోసం ఒక వివరణను నమోదు చేయండి"
+        },
+        "fields": {
+          "label": "ఛానెల్ ఫీల్డ్‌లు",
+          "fieldLabel": "ఫీల్డ్"
+        },
+        "button": "ఛానెల్‌ను సేవ్ చేయండి"
+      },
+      "help": {
+        "title": "ఛానెల్ సెట్టింగ్‌ల సహాయం",
+        "description": "ఛానెల్‌లు మీ అప్లికేషన్ సేకరించే మొత్తం డేటాను నిల్వ చేస్తాయి. ప్రతి ఛానెల్ డేటా కోసం 8 ఫీల్డ్‌ల వరకు కలిగి ఉంటుంది, అదనంగా స్థానం మరియు స్థితి కోసం అదనపు ఫీల్డ్‌లు ఉంటాయి.",
+        "channelName": {
+          "label": "ఛానెల్ పేరు",
+          "description": "ఛానెల్ కోసం ఒక ప్రత్యేకమైన పేరును నమోదు చేయండి."
+        },
+        "descriptionLabel": {
+          "label": "వివరణ",
+          "description": "ఛానెల్ యొక్క వివరణను నమోదు చేయండి."
+        },
+        "field": {
+          "label": "ఫీల్డ్ #",
+          "description": "ఫీల్డ్‌ను ప్రారంభించడానికి పెట్టెను చెక్ చేయండి మరియు ఫీల్డ్ పేరును నమోదు చేయండి. ప్రతి ఛానెల్ 8 ఫీల్డ్‌ల వరకు కలిగి ఉంటుంది."
+        }
+      }
+    },
     "userNav": {
       "name": "రైతు",
       "email": "farmer@terramind.dev",
@@ -671,7 +815,8 @@
       "cropRecommendation": "Recomendación de Cultivo",
       "marketAnalysis": "Análisis de Mercado",
       "voiceQuery": "Consulta por Voz",
-      "settings": "Configuración"
+      "settings": "Configuración",
+      "addChannel": "Añadir Canal"
     },
     "dashboard": {
       "welcome": "¡Bienvenido de nuevo, Granjero!",
@@ -813,6 +958,41 @@
         }
       },
       "savePreferences": "Guardar Preferencias"
+    },
+    "addChannel": {
+      "title": "Nuevo Canal",
+      "description": "Cree un nuevo canal para almacenar y visualizar los datos de sus sensores.",
+      "form": {
+        "name": {
+          "label": "Nombre",
+          "placeholder": "Ingrese un nombre único para el canal"
+        },
+        "description": {
+          "label": "Descripción",
+          "placeholder": "Ingrese una descripción para el canal"
+        },
+        "fields": {
+          "label": "Campos del Canal",
+          "fieldLabel": "Campo"
+        },
+        "button": "Guardar Canal"
+      },
+      "help": {
+        "title": "Ayuda de Configuración del Canal",
+        "description": "Los canales almacenan todos los datos que recopila su aplicación. Cada canal puede tener hasta 8 campos para datos, más campos adicionales para ubicación y estado.",
+        "channelName": {
+          "label": "Nombre del Canal",
+          "description": "Ingrese un nombre único para el canal."
+        },
+        "descriptionLabel": {
+          "label": "Descripción",
+          "description": "Ingrese una descripción del canal."
+        },
+        "field": {
+          "label": "Campo #",
+          "description": "Marque la casilla para habilitar el campo e ingrese un nombre de campo. Cada canal puede tener hasta 8 campos."
+        }
+      }
     },
     "userNav": {
       "name": "Granjero",
