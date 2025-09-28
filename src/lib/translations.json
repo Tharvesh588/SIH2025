@@ -1,3 +1,4 @@
+
 {
   "en": {
     "navigation": {
@@ -328,6 +329,504 @@
       "preferencesSaved": {
         "title": "वरीयताएँ सहेजी गईं",
         "description": "आपकी नई सेटिंग्स लागू कर दी गई हैं।"
+      }
+    }
+  },
+  "ta": {
+    "navigation": {
+      "dashboard": "แดชบอร์ด",
+      "soilAnalysis": "ดินวิเคราะห์",
+      "cropRecommendation": "พืชแนะนำ",
+      "marketAnalysis": "วิเคราะห์ตลาด",
+      "voiceQuery": "ค้นหาด้วยเสียง",
+      "settings": "การตั้งค่า"
+    },
+    "dashboard": {
+      "welcome": "ยินดีต้อนรับกลับมา, ชาวนา!",
+      "description": "นี่คือภาพรวมของสถานะและโอกาสในฟาร์มของคุณ",
+      "weather": {
+        "title": "พยากรณ์อากาศ",
+        "description": "พยากรณ์ 3 วันถัดไป",
+        "wind": "ลม: 12 กม./ชม."
+      },
+      "cropRec": {
+        "title": "คำแนะนำพืชอัจฉริยะ",
+        "description": "รับคำแนะนำที่ขับเคลื่อนด้วย AI สำหรับฤดูปลูกถัดไปของคุณ",
+        "body": "ค้นหาพืชที่สมบูรณ์แบบตามดิน, สภาพอากาศในท้องถิ่น และความต้องการของตลาดเพื่อเพิ่มผลผลิตและผลกำไรของคุณให้สูงสุด",
+        "button": "รับคำแนะนำ"
+      },
+      "soilAnalysis": {
+        "title": "การวิเคราะห์ดินล่าสุด",
+        "description": "สรุปจากตัวอย่างดินล่าสุดของคุณ",
+        "phLevel": "ระดับ pH",
+        "optimal": "เหมาะสมที่สุด",
+        "nitrogen": "ไนโตรเจน",
+        "high": "สูง",
+        "organicMatter": "อินทรียวัตถุ",
+        "good": "ดี",
+        "button": "ดูรายงานฉบับเต็ม"
+      },
+      "marketTrends": {
+        "title": "แนวโน้มตลาด",
+        "description": "ความต้องการปัจจุบันสำหรับพืชหลัก",
+        "wheat": "ข้าวสาลี",
+        "highDemand": "ความต้องการสูง",
+        "corn": "ข้าวโพด",
+        "stable": "คงที่",
+        "soybeans": "ถั่วเหลือง",
+        "lowDemand": "ความต้องการต่ำ",
+        "button": "สำรวจตลาด"
+      }
+    },
+    "soilAnalysis": {
+      "title": "การวิเคราะห์ดิน",
+      "description": "ป้อนข้อมูลดินของคุณเพื่อรับสรุปภาษาธรรมดาและคำแนะนำ",
+      "form": {
+        "ph": { "label": "ระดับ pH" },
+        "moisture": { "label": "ความชื้น" },
+        "nitrogen": { "label": "ไนโตรเจน" },
+        "phosphorus": { "label": "ฟอสฟอรัส" },
+        "potassium": { "label": "โพแทสเซียม" },
+        "organicMatter": { "label": "อินทรียวัตถุ" },
+        "button": "วิเคราะห์ดิน"
+      },
+      "results": {
+        "title": "สรุปการวิเคราะห์",
+        "placeholder": "สรุปการวิเคราะห์ดินของคุณจะปรากฏที่นี่"
+      }
+    },
+    "cropRecommendation": {
+      "title": "คำแนะนำพืช",
+      "description": "อธิบายที่ดินของคุณ แล้ว AI ของเราจะแนะนำพืชที่ดีที่สุดสำหรับคุณ",
+      "form": {
+        "landDescription": {
+          "label": "คำอธิบายที่ดิน",
+          "placeholder": "เช่น 'ฟาร์มของฉันอยู่ในสภาพอากาศอบอุ่น มีดินร่วนปนทราย ฉันสามารถเข้าถึงน้ำจากแม่น้ำใกล้เคียงได้ดี ที่ดินส่วนใหญ่เป็นที่ราบ'",
+          "description": "รวมรายละเอียดเกี่ยวกับชนิดของดิน, สภาพอากาศ, การมีน้ำใช้ และปัจจัยอื่นๆ ที่เกี่ยวข้อง"
+        },
+        "button": "รับคำแนะนำ"
+      },
+      "results": {
+        "title": "คำแนะนำจาก AI",
+        "placeholder": "คำแนะนำพืชของคุณจะปรากฏที่นี่"
+      }
+    },
+    "marketAnalysis": {
+      "title": "การวิเคราะห์ตลาด",
+      "description": "อัปเดตราคาพืชและแนวโน้มตลาดล่าสุดอยู่เสมอ",
+      "prices": {
+        "title": "ราคาพืช",
+        "description": "ข้อมูลตลาดสดสำหรับสินค้าเกษตรที่สำคัญ",
+        "table": {
+          "crop": "พืช",
+          "price": "ราคา",
+          "trend": "แนวโน้ม 24 ชม."
+        }
+      },
+      "history": {
+        "title": "ประวัติราคา (ข้าวสาลี)",
+        "description": "แนวโน้มราคาในช่วง 6 เดือนที่ผ่านมา"
+      },
+      "crops": {
+        "wheat": "ข้าวสาลี",
+        "corn": "ข้าวโพด",
+        "soybeans": "ถั่วเหลือง",
+        "rice": "ข้าว",
+        "barley": "ข้าวบาร์เลย์",
+        "tomatoes": "มะเขือเทศ",
+        "potatoes": "มันฝรั่ง"
+      }
+    },
+    "voiceQuery": {
+      "title": "ค้นหาด้วยเสียง",
+      "description": "ถามคำถามในภาษาท้องถิ่นของคุณและรับคำแนะนำที่แปลแล้วทันที",
+      "form": {
+        "language": {
+          "label": "ภาษาของคุณ",
+          "placeholder": "เลือกภาษา"
+        },
+        "question": {
+          "label": "คำถามของคุณ",
+          "placeholder": "เช่น 'ฉันควรปลูกพืชอะไรในฟาร์มของฉัน?'",
+          "description": "พิมพ์คำถามของคุณที่นี่ (จำลองการป้อนข้อมูลด้วยเสียง)"
+        },
+        "button": "รับคำแนะนำ"
+      },
+      "results": {
+        "title": "คำแนะนำที่ขับเคลื่อนด้วย AI",
+        "translation": {
+          "title": "การแปล",
+          "description": "คำค้นหาของคุณถูกแปลเป็นภาษาอังกฤษสำหรับโมเดล AI ของเรา:"
+        },
+        "recommendation": {
+          "title": "คำแนะนำ",
+          "description": "นี่คือคำแนะนำในภาษาที่คุณเลือก:"
+        },
+        "placeholder": "คำแนะนำที่แปลแล้วของคุณจะปรากฏที่นี่"
+      }
+    },
+    "settings": {
+      "title": "การตั้งค่า",
+      "description": "ปรับแต่งประสบการณ์แอปพลิเคชันของคุณ",
+      "appearance": {
+        "title": "ลักษณะที่ปรากฏ",
+        "description": "ปรับเปลี่ยนรูปลักษณ์และความรู้สึกของแอป",
+        "themeColor": {
+          "label": "สีธีม",
+          "description": "เลือกสีธีมที่คุณต้องการ"
+        },
+        "language": {
+          "label": "ภาษา",
+          "description": "เลือกภาษาสำหรับอินเทอร์เฟซแอปพลิเคชัน"
+        }
+      },
+      "savePreferences": "บันทึกการตั้งค่า"
+    },
+    "userNav": {
+      "name": "ชาวนา",
+      "email": "farmer@terramind.dev",
+      "profile": "โปรไฟล์",
+      "billing": "การเรียกเก็บเงิน",
+      "settings": "การตั้งค่า",
+      "logOut": "ออกจากระบบ"
+    },
+    "toast": {
+      "error": "ข้อผิดพลาด",
+      "preferencesSaved": {
+        "title": "บันทึกการตั้งค่าแล้ว",
+        "description": "การตั้งค่าใหม่ของคุณถูกนำไปใช้แล้ว"
+      }
+    }
+  },
+  "te": {
+    "navigation": {
+      "dashboard": "డాష్‌బోర్డ్",
+      "soilAnalysis": "నేల విశ్లేషణ",
+      "cropRecommendation": "పంట సిఫార్సు",
+      "marketAnalysis": "మార్కెట్ విశ్లేషణ",
+      "voiceQuery": "వాయిస్ క్వెరీ",
+      "settings": "సెట్టింగ్‌లు"
+    },
+    "dashboard": {
+      "welcome": "తిరిగి స్వాగతం, రైతు!",
+      "description": "ఇక్కడ మీ వ్యవసాయ క్షేత్రం యొక్క స్థితి మరియు అవకాశాల యొక్క అవలోకనం ఉంది.",
+      "weather": {
+        "title": "వాతావరణ సూచన",
+        "description": "రాబోయే 3 రోజుల సూచన",
+        "wind": "గాలి: 12 కిమీ/గం"
+      },
+      "cropRec": {
+        "title": "స్మార్ట్ పంట సిఫార్సులు",
+        "description": "మీ తదుపరి నాటడం కాలం కోసం AI-ఆధారిత సూచనలను పొందండి.",
+        "body": "మీ నేల, స్థానిక వాతావరణం మరియు మార్కెట్ డిమాండ్ ఆధారంగా సరైన పంటలను కనుగొనండి, మీ దిగుబడి మరియు లాభాలను గరిష్టంగా పెంచుకోండి.",
+        "button": "సిఫార్సులను పొందండి"
+      },
+      "soilAnalysis": {
+        "title": "తాజా నేల విశ్లేషణ",
+        "description": "మీ చివరి నేల నమూనా నుండి సారాంశం.",
+        "phLevel": "pH స్థాయి",
+        "optimal": "సరైనది",
+        "nitrogen": "నత్రజని",
+        "high": "అధికం",
+        "organicMatter": "సేంద్రీయ పదార్థం",
+        "good": "మంచిది",
+        "button": "పూర్తి నివేదికను వీక్షించండి"
+      },
+      "marketTrends": {
+        "title": "మార్కెట్ పోకడలు",
+        "description": "కీలక పంటల కోసం ప్రస్తుత డిమాండ్.",
+        "wheat": "గోధుమ",
+        "highDemand": "అధిక డిమాండ్",
+        "corn": "మొక్కజొన్న",
+        "stable": "స్థిరం",
+        "soybeans": "సోయాబీన్స్",
+        "lowDemand": "తక్కువ డిమాండ్",
+        "button": "మార్కెట్‌ను అన్వేషించండి"
+      }
+    },
+    "soilAnalysis": {
+      "title": "నేల విశ్లేషణ",
+      "description": "సాధారణ భాషలో సారాంశం మరియు సిఫార్సులను పొందడానికి మీ నేల డేటాను ఇన్‌పుట్ చేయండి.",
+      "form": {
+        "ph": { "label": "pH స్థాయి" },
+        "moisture": { "label": "తేమ" },
+        "nitrogen": { "label": "నత్రజని" },
+        "phosphorus": { "label": "భాస్వరం" },
+        "potassium": { "label": "పొటాషియం" },
+        "organicMatter": { "label": "సేంద్రీయ పదార్థం" },
+        "button": "నేలను విశ్లేషించండి"
+      },
+      "results": {
+        "title": "విశ్లేషణ సారాంశం",
+        "placeholder": "మీ నేల విశ్లేషణ సారాంశం ఇక్కడ కనిపిస్తుంది."
+      }
+    },
+    "cropRecommendation": {
+      "title": "పంట సిఫార్సు",
+      "description": "మీ భూమిని వివరించండి మరియు మా AI మీకు ఉత్తమ పంటలను సూచిస్తుంది.",
+      "form": {
+        "landDescription": {
+          "label": "భూమి వివరణ",
+          "placeholder": "ఉదా., 'నా వ్యవసాయ క్షేత్రం సమశీతోష్ణ వాతావరణంలో ఉంది మరియు ఒండ్రు నేల ఉంది. నాకు సమీపంలోని నది నుండి నీటిపారుదల సౌకర్యం ఉంది. భూమి ఎక్కువగా సమతలంగా ఉంది.'",
+          "description": "నేల రకం, వాతావరణం, నీటి లభ్యత మరియు ఇతర సంబంధిత కారకాల గురించి వివరాలను చేర్చండి."
+        },
+        "button": "సిఫార్సులను పొందండి"
+      },
+      "results": {
+        "title": "AI సిఫార్సులు",
+        "placeholder": "మీ పంట సిఫార్సులు ఇక్కడ కనిపిస్తాయి."
+      }
+    },
+    "marketAnalysis": {
+      "title": "మార్కెట్ విశ్లేషణ",
+      "description": "తాజా పంట ధరలు మరియు మార్కెట్ పోకడలతో నవీకరించండి.",
+      "prices": {
+        "title": "పంట ధరలు",
+        "description": "కీలక వ్యవసాయ ఉత్పత్తుల కోసం ప్రత్యక్ష మార్కెట్ డేటా.",
+        "table": {
+          "crop": "పంట",
+          "price": "ధర",
+          "trend": "24గం పోకడ"
+        }
+      },
+      "history": {
+        "title": "ధర చరిత్ర (గోధుమ)",
+        "description": "గత 6 నెలలలో ధర పోకడ."
+      },
+      "crops": {
+        "wheat": "గోధుమ",
+        "corn": "మొక్కజొన్న",
+        "soybeans": "సోయాబీన్స్",
+        "rice": "బియ్యం",
+        "barley": "బార్లీ",
+        "tomatoes": "టమోటాలు",
+        "potatoes": "బంగాళదుంపలు"
+      }
+    },
+    "voiceQuery": {
+      "title": "వాయిస్ క్వెరీ",
+      "description": "మీ స్థానిక భాషలో ఒక ప్రశ్న అడగండి మరియు తక్షణ, అనువదించబడిన సిఫార్సును పొందండి.",
+      "form": {
+        "language": {
+          "label": "మీ భాష",
+          "placeholder": "ఒక భాషను ఎంచుకోండి"
+        },
+        "question": {
+          "label": "మీ ప్రశ్న",
+          "placeholder": "ఉదా., 'నా వ్యవసాయ క్షేత్రంలో ఏ పంట పండించాలి?'",
+          "description": "మీ ప్రశ్నను ఇక్కడ టైప్ చేయండి (వాయిస్ ఇన్‌పుట్‌ను అనుకరిస్తూ)."
+        },
+        "button": "సలహా పొందండి"
+      },
+      "results": {
+        "title": "AI-ఆధారిత సలహా",
+        "translation": {
+          "title": "అనువాదం",
+          "description": "మీ క్వెరీ మా AI మోడల్ కోసం ఆంగ్లంలోకి అనువదించబడింది:"
+        },
+        "recommendation": {
+          "title": "సిఫార్సు",
+          "description": "మీరు ఎంచుకున్న భాషలో సిఫార్సు ఇక్కడ ఉంది:"
+        },
+        "placeholder": "మీ అనువదించబడిన సలహా ఇక్కడ కనిపిస్తుంది."
+      }
+    },
+    "settings": {
+      "title": "సెట్టింగ్‌లు",
+      "description": "మీ అప్లికేషన్ అనుభవాన్ని అనుకూలీకరించండి.",
+      "appearance": {
+        "title": "స్వరూపం",
+        "description": "అనువర్తనం యొక్క రూపాన్ని మరియు అనుభూతిని సర్దుబాటు చేయండి.",
+        "themeColor": {
+          "label": "థీమ్ రంగు",
+          "description": "మీకు ఇష్టమైన థీమ్ రంగును ఎంచుకోండి."
+        },
+        "language": {
+          "label": "భాష",
+          "description": "అప్లికేషన్ ఇంటర్‌ఫేస్ కోసం భాషను ఎంచుకోండి."
+        }
+      },
+      "savePreferences": "ప్రాధాన్యతలను సేవ్ చేయండి"
+    },
+    "userNav": {
+      "name": "రైతు",
+      "email": "farmer@terramind.dev",
+      "profile": "ప్రొఫైల్",
+      "billing": "బిల్లింగ్",
+      "settings": "సెట్టింగ్‌లు",
+      "logOut": "లాగ్ అవుట్"
+    },
+    "toast": {
+      "error": "లోపం",
+      "preferencesSaved": {
+        "title": "ప్రాధాన్యతలు సేవ్ చేయబడ్డాయి",
+        "description": "మీ కొత్త సెట్టింగ్‌లు వర్తింపజేయబడ్డాయి."
+      }
+    }
+  },
+  "es": {
+    "navigation": {
+      "dashboard": "Tablero",
+      "soilAnalysis": "Análisis de Suelo",
+      "cropRecommendation": "Recomendación de Cultivo",
+      "marketAnalysis": "Análisis de Mercado",
+      "voiceQuery": "Consulta por Voz",
+      "settings": "Configuración"
+    },
+    "dashboard": {
+      "welcome": "¡Bienvenido de nuevo, Granjero!",
+      "description": "Aquí hay un resumen del estado y las oportunidades de su granja.",
+      "weather": {
+        "title": "Pronóstico del Tiempo",
+        "description": "Pronóstico para los próximos 3 días",
+        "wind": "Viento: 12 km/h"
+      },
+      "cropRec": {
+        "title": "Recomendaciones Inteligentes de Cultivos",
+        "description": "Obtenga sugerencias impulsadas por IA para su próxima temporada de siembra.",
+        "body": "Encuentre los cultivos perfectos según su suelo, el clima local y la demanda del mercado para maximizar su rendimiento y ganancias.",
+        "button": "Obtener Recomendaciones"
+      },
+      "soilAnalysis": {
+        "title": "Último Análisis de Suelo",
+        "description": "Resumen de su última muestra de suelo.",
+        "phLevel": "Nivel de pH",
+        "optimal": "Óptimo",
+        "nitrogen": "Nitrógeno",
+        "high": "Alto",
+        "organicMatter": "Materia Orgánica",
+        "good": "Bueno",
+        "button": "Ver Informe Completo"
+      },
+      "marketTrends": {
+        "title": "Tendencias del Mercado",
+        "description": "Demanda actual de cultivos clave.",
+        "wheat": "Trigo",
+        "highDemand": "Alta Demanda",
+        "corn": "Maíz",
+        "stable": "Estable",
+        "soybeans": "Soja",
+        "lowDemand": "Baja Demanda",
+        "button": "Explorar Mercado"
+      }
+    },
+    "soilAnalysis": {
+      "title": "Análisis de Suelo",
+      "description": "Ingrese los datos de su suelo para obtener un resumen en lenguaje sencillo y recomendaciones.",
+      "form": {
+        "ph": { "label": "Nivel de pH" },
+        "moisture": { "label": "Humedad" },
+        "nitrogen": { "label": "Nitrógeno" },
+        "phosphorus": { "label": "Fósforo" },
+        "potassium": { "label": "Potasio" },
+        "organicMatter": { "label": "Materia Orgánica" },
+        "button": "Analizar Suelo"
+      },
+      "results": {
+        "title": "Resumen del Análisis",
+        "placeholder": "El resumen de su análisis de suelo aparecerá aquí."
+      }
+    },
+    "cropRecommendation": {
+      "title": "Recomendación de Cultivo",
+      "description": "Describa su tierra y nuestra IA le sugerirá los mejores cultivos para usted.",
+      "form": {
+        "landDescription": {
+          "label": "Descripción de la Tierra",
+          "placeholder": "p. ej., 'Mi granja está en un clima templado con suelo franco. Tengo buen acceso al agua de un río cercano. La tierra es mayormente plana.'",
+          "description": "Incluya detalles sobre el tipo de suelo, clima, disponibilidad de agua y cualquier otro factor relevante."
+        },
+        "button": "Obtener Recomendaciones"
+      },
+      "results": {
+        "title": "Recomendaciones de IA",
+        "placeholder": "Sus recomendaciones de cultivo aparecerán aquí."
+      }
+    },
+    "marketAnalysis": {
+      "title": "Análisis de Mercado",
+      "description": "Manténgase actualizado con los últimos precios de cultivos y tendencias del mercado.",
+      "prices": {
+        "title": "Precios de Cultivos",
+        "description": "Datos de mercado en vivo para productos agrícolas clave.",
+        "table": {
+          "crop": "Cultivo",
+          "price": "Precio",
+          "trend": "Tendencia 24h"
+        }
+      },
+      "history": {
+        "title": "Historial de Precios (Trigo)",
+        "description": "Tendencia de precios en los últimos 6 meses."
+      },
+      "crops": {
+        "wheat": "Trigo",
+        "corn": "Maíz",
+        "soybeans": "Soja",
+        "rice": "Arroz",
+        "barley": "Cebada",
+        "tomatoes": "Tomates",
+        "potatoes": "Patatas"
+      }
+    },
+    "voiceQuery": {
+      "title": "Consulta por Voz",
+      "description": "Haga una pregunta en su idioma local y obtenga una recomendación instantánea y traducida.",
+      "form": {
+        "language": {
+          "label": "Su Idioma",
+          "placeholder": "Seleccione un idioma"
+        },
+        "question": {
+          "label": "Su Pregunta",
+          "placeholder": "p. ej., '¿Qué cultivo debo plantar en mi granja?'",
+          "description": "Escriba su pregunta aquí (simulando entrada de voz)."
+        },
+        "button": "Obtener Consejo"
+      },
+      "results": {
+        "title": "Consejo Impulsado por IA",
+        "translation": {
+          "title": "Traducción",
+          "description": "Su consulta fue traducida al inglés para nuestro modelo de IA:"
+        },
+        "recommendation": {
+          "title": "Recomendación",
+          "description": "Aquí está la recomendación en su idioma seleccionado:"
+        },
+        "placeholder": "Su consejo traducido aparecerá aquí."
+      }
+    },
+    "settings": {
+      "title": "Configuración",
+      "description": "Personalice la experiencia de su aplicación.",
+      "appearance": {
+        "title": "Apariencia",
+        "description": "Ajuste el aspecto y la sensación de la aplicación.",
+        "themeColor": {
+          "label": "Color del Tema",
+          "description": "Seleccione su color de tema preferido."
+        },
+        "language": {
+          "label": "Idioma",
+          "description": "Elija el idioma para la interfaz de la aplicación."
+        }
+      },
+      "savePreferences": "Guardar Preferencias"
+    },
+    "userNav": {
+      "name": "Granjero",
+      "email": "farmer@terramind.dev",
+      "profile": "Perfil",
+      "billing": "Facturación",
+      "settings": "Configuración",
+      "logOut": "Cerrar sesión"
+    },
+    "toast": {
+      "error": "Error",
+      "preferencesSaved": {
+        "title": "Preferencias Guardadas",
+        "description": "Sus nuevas configuraciones han sido aplicadas."
       }
     }
   }
