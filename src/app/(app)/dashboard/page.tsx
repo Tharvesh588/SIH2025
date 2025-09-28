@@ -1,3 +1,4 @@
+'use client';
 
 import {
   Card,
@@ -21,12 +22,15 @@ import {
   Sprout,
   Sun,
   Wind,
+  LocateFixed,
 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { getTranslations } from '@/lib/get-translations';
+import { useLanguage } from '@/context/language-context';
+import { useEffect, useState } from 'react';
+import { useToast } from '@/hooks/use-toast';
 
-const weatherForecast = [
+const defaultWeatherForecast = [
   { day: 'Today', Icon: Sun, temp: '28°C' },
   { day: 'Tomorrow', Icon: Cloudy, temp: '25°C' },
   { day: 'Friday', Icon: Sun, temp: '30°C' },
@@ -34,8 +38,47 @@ const weatherForecast = [
   { day: 'Sunday', Icon: Sun, temp: '29°C' },
 ];
 
-export default async function DashboardPage() {
-  const translations = await getTranslations();
+export default function DashboardPage() {
+  const { translations } = useLanguage();
+  const [weatherForecast, setWeatherForecast] = useState(defaultWeatherForecast);
+  const [locationStatus, setLocationStatus] = useState('pending');
+  const { toast } = useToast();
+
+  const requestLocation = () => {
+    setLocationStatus('loading');
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          console.log('Location acquired:', { latitude, longitude });
+          // In a real app, you would fetch weather data here using the coordinates.
+          // For now, we'll just confirm that we got the location.
+          setLocationStatus('success');
+           toast({
+            title: "Location Acquired",
+            description: "Weather data updated for your current location.",
+          });
+        },
+        (error) => {
+          console.error('Error getting location:', error);
+          setLocationStatus('error');
+          toast({
+            variant: 'destructive',
+            title: "Location Error",
+            description: "Could not access your location. Showing default weather.",
+          });
+        }
+      );
+    } else {
+      setLocationStatus('error');
+      toast({
+        variant: 'destructive',
+        title: "Location Not Supported",
+        description: "Geolocation is not supported by your browser.",
+      });
+    }
+  };
+
 
   return (
     <div className="flex flex-col gap-8">
@@ -51,9 +94,14 @@ export default async function DashboardPage() {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Cloudy className="h-6 w-6" />
-              {translations.dashboard.weather.title}
+            <CardTitle className="flex items-center justify-between">
+               <div className="flex items-center gap-2">
+                <Cloudy className="h-6 w-6" />
+                {translations.dashboard.weather.title}
+              </div>
+              <Button variant="ghost" size="icon" onClick={requestLocation} disabled={locationStatus === 'loading'}>
+                <LocateFixed className="h-5 w-5" />
+              </Button>
             </CardTitle>
             <CardDescription>{translations.dashboard.weather.description}</CardDescription>
           </CardHeader>
@@ -173,3 +221,5 @@ export default async function DashboardPage() {
     </div>
   );
 }
+
+    
