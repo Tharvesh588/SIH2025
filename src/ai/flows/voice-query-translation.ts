@@ -38,15 +38,16 @@ const voiceQueryTranslationPrompt = ai.definePrompt({
   name: 'voiceQueryTranslationPrompt',
   input: {schema: VoiceQueryTranslationInputSchema},
   output: {schema: VoiceQueryTranslationOutputSchema},
-  prompt: `You are an agricultural expert. A user is asking for a crop recommendation in their local language.
+  prompt: `You are an agricultural expert. A user is asking for a crop recommendation in their local language. The user might type in their native script, a transliterated form (e.g., "Tanglish"), or a mix of languages.
 
-1.  Translate the user's query from '{{localLanguage}}' to English.
-2.  Based on the translated query, provide a suitable crop recommendation in English.
-3.  Translate the crop recommendation back into '{{localLanguage}}'.
+1.  Interpret the user's query, which is in or related to '{{localLanguage}}', and translate it accurately to English.
+2.  Based on the translated English query, provide a suitable crop recommendation.
+3.  Translate this recommendation back into '{{localLanguage}}'.
 4.  Return both the English translation of the query and the localized crop recommendation.
 
 User Query ({{localLanguage}}): "{{voiceQuery}}"`,
 });
+
 
 const voiceQueryTranslationFlow = ai.defineFlow(
   {
