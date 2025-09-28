@@ -8,7 +8,8 @@
       "marketAnalysis": "Market Analysis",
       "voiceQuery": "Voice Query",
       "settings": "Settings",
-      "addChannel": "Add Channel"
+      "addChannel": "Add Channel",
+      "diseaseDetection": "Disease Detection"
     },
     "dashboard": {
       "welcome": "Welcome back, Farmer!",
@@ -78,6 +79,35 @@
       "results": {
         "title": "AI Recommendations",
         "placeholder": "Your crop recommendations will appear here."
+      }
+    },
+    "diseaseDetection": {
+      "title": "Leaf Disease Detection",
+      "description": "Upload or capture a photo of a plant leaf to detect diseases.",
+      "input": {
+        "title": "Image Input",
+        "uploadTab": "Upload Image",
+        "cameraTab": "Use Camera",
+        "uploadLabel": "Drag & drop an image here, or click to select a file",
+        "uploadHint": "PNG, JPG, or WEBP up to 5MB",
+        "useCamera": "Use Camera",
+        "capture": "Capture Photo",
+        "capturing": "Capturing...",
+        "cameraAccessRequired": "Camera Access Required",
+        "cameraAccessDescription": "Please allow camera access to use this feature."
+      },
+      "preview": {
+        "title": "Image Preview"
+      },
+      "results": {
+        "title": "Diagnosis",
+        "placeholder": "Your disease diagnosis will appear here.",
+        "button": "Detect Disease",
+        "detecting": "Detecting..."
+      },
+      "toast": {
+        "noImage": "Please upload or capture an image first.",
+        "detectionError": "Failed to get disease diagnosis."
       }
     },
     "marketAnalysis": {
@@ -221,7 +251,8 @@
       "marketAnalysis": "बाजार विश्लेषण",
       "voiceQuery": "ध्वनि प्रश्न",
       "settings": "सेटिंग्स",
-      "addChannel": "चैनल जोड़ें"
+      "addChannel": "चैनल जोड़ें",
+      "diseaseDetection": "रोग का पता लगाना"
     },
     "dashboard": {
       "welcome": "वापसी पर स्वागत है, किसान!",
@@ -291,6 +322,35 @@
       "results": {
         "title": "AI सिफारिशें",
         "placeholder": "आपकी फसल की सिफारिशें यहाँ दिखाई देंगी।"
+      }
+    },
+    "diseaseDetection": {
+      "title": "पत्ती रोग का पता लगाना",
+      "description": "रोगों का पता लगाने के लिए एक पौधे की पत्ती का फोटो अपलोड करें या कैप्चर करें।",
+      "input": {
+        "title": "छवि इनपुट",
+        "uploadTab": "छवि अपलोड करें",
+        "cameraTab": "कैमरे का उपयोग करें",
+        "uploadLabel": "यहां एक छवि खींचें और छोड़ें, या एक फ़ाइल चुनने के लिए क्लिक करें",
+        "uploadHint": "PNG, JPG, या WEBP 5MB तक",
+        "useCamera": "कैमरे का उपयोग करें",
+        "capture": "फोटो कैप्चर करें",
+        "capturing": "कैप्चर कर रहा है...",
+        "cameraAccessRequired": "कैमरा एक्सेस आवश्यक है",
+        "cameraAccessDescription": "इस सुविधा का उपयोग करने के लिए कृपया कैमरा एक्सेस की अनुमति दें।"
+      },
+      "preview": {
+        "title": "छवि पूर्वावलोकन"
+      },
+      "results": {
+        "title": "निदान",
+        "placeholder": "आपका रोग निदान यहां दिखाई देगा।",
+        "button": "रोग का पता लगाएं",
+        "detecting": "पता लगा रहा है..."
+      },
+      "toast": {
+        "noImage": "कृपया पहले एक छवि अपलोड या कैप्चर करें।",
+        "detectionError": "रोग निदान प्राप्त करने में विफल।"
       }
     },
     "marketAnalysis": {
@@ -434,7 +494,8 @@
       "marketAnalysis": "சந்தை பகுப்பாய்வு",
       "voiceQuery": "குரல் வழி கேள்வி",
       "settings": "அமைப்புகள்",
-      "addChannel": "சேனலைச் சேர்"
+      "addChannel": "சேனலைச் சேர்",
+      "diseaseDetection": "நோய் கண்டறிதல்"
     },
     "dashboard": {
       "welcome": "மீண்டும் வருக, விவசாயி!",
@@ -504,6 +565,35 @@
       "results": {
         "title": "AI பரிந்துரைகள்",
         "placeholder": "உங்கள் பயிர் பரிந்துரைகள் இங்கே தோன்றும்."
+      }
+    },
+    "diseaseDetection": {
+      "title": "இலை நோய் கண்டறிதல்",
+      "description": "நோய்களைக் கண்டறிய தாவர இலையின் புகைப்படத்தைப் பதிவேற்றவும் அல்லது பிடிக்கவும்.",
+      "input": {
+        "title": "பட உள்ளீடு",
+        "uploadTab": "படத்தைப் பதிவேற்று",
+        "cameraTab": "கேமராவைப் பயன்படுத்து",
+        "uploadLabel": "ஒரு படத்தை இங்கே இழுத்து விடுங்கள், அல்லது ஒரு கோப்பைத் தேர்ந்தெடுக்க கிளிக் செய்க",
+        "uploadHint": "PNG, JPG, அல்லது WEBP 5MB வரை",
+        "useCamera": "கேமராவைப் பயன்படுத்து",
+        "capture": "புகைப்படத்தைப் பிடி",
+        "capturing": "பிடிக்கிறது...",
+        "cameraAccessRequired": "கேமரா அணுகல் தேவை",
+        "cameraAccessDescription": "இந்த அம்சத்தைப் பயன்படுத்த கேமரா அணுகலை அனுமதிக்கவும்."
+      },
+      "preview": {
+        "title": "பட முன்னோட்டம்"
+      },
+      "results": {
+        "title": "நோய் கண்டறிதல்",
+        "placeholder": "உங்கள் நோய் கண்டறிதல் இங்கே தோன்றும்.",
+        "button": "நோயைக் கண்டறி",
+        "detecting": "கண்டறிகிறது..."
+      },
+      "toast": {
+        "noImage": "தயவுசெய்து முதலில் ஒரு படத்தைப் பதிவேற்றவும் அல்லது பிடிக்கவும்.",
+        "detectionError": "நோய் கண்டறிதலைப் பெற முடியவில்லை."
       }
     },
     "marketAnalysis": {
@@ -647,7 +737,8 @@
       "marketAnalysis": "మార్కెట్ విశ్లేషణ",
       "voiceQuery": "వాయిస్ క్వెరీ",
       "settings": "సెట్టింగ్‌లు",
-      "addChannel": "ఛానెల్ జోడించు"
+      "addChannel": "ఛానెల్ జోడించు",
+      "diseaseDetection": "వ్యాధి నిర్ధారణ"
     },
     "dashboard": {
       "welcome": "తిరిగి స్వాగతం, రైతు!",
@@ -717,6 +808,35 @@
       "results": {
         "title": "AI సిఫార్సులు",
         "placeholder": "మీ పంట సిఫార్సులు ఇక్కడ కనిపిస్తాయి."
+      }
+    },
+    "diseaseDetection": {
+      "title": "ఆకు వ్యాధి నిర్ధారణ",
+      "description": "వ్యాధులను గుర్తించడానికి మొక్క ఆకు యొక్క ఫోటోను అప్‌లోడ్ చేయండి లేదా సంగ్రహించండి.",
+      "input": {
+        "title": "చిత్రం ఇన్‌పుట్",
+        "uploadTab": "చిత్రాన్ని అప్‌లోడ్ చేయండి",
+        "cameraTab": "కెమెరాను ఉపయోగించండి",
+        "uploadLabel": "ఇక్కడ ఒక చిత్రాన్ని లాగండి & వదలండి, లేదా ఒక ఫైల్‌ను ఎంచుకోవడానికి క్లిక్ చేయండి",
+        "uploadHint": "PNG, JPG, లేదా WEBP 5MB వరకు",
+        "useCamera": "కెమెరాను ఉపయోగించండి",
+        "capture": "ఫోటోను సంగ్రహించండి",
+        "capturing": "సంగ్రహిస్తోంది...",
+        "cameraAccessRequired": "కెమెరా యాక్సెస్ అవసరం",
+        "cameraAccessDescription": "ఈ ఫీచర్‌ను ఉపయోగించడానికి దయచేసి కెమెరా యాక్సెస్‌ను అనుమతించండి."
+      },
+      "preview": {
+        "title": "చిత్రం ప్రివ్యూ"
+      },
+      "results": {
+        "title": "నిర్ధారణ",
+        "placeholder": "మీ వ్యాధి నిర్ధారణ ఇక్కడ కనిపిస్తుంది.",
+        "button": "వ్యాధిని గుర్తించండి",
+        "detecting": "గుర్తిస్తోంది..."
+      },
+      "toast": {
+        "noImage": "దయచేసి ముందుగా ఒక చిత్రాన్ని అప్‌లోడ్ చేయండి లేదా సంగ్రహించండి.",
+        "detectionError": "వ్యాధి నిర్ధారణను పొందడంలో విఫలమైంది."
       }
     },
     "marketAnalysis": {
@@ -860,7 +980,8 @@
       "marketAnalysis": "Análisis de Mercado",
       "voiceQuery": "Consulta por Voz",
       "settings": "Configuración",
-      "addChannel": "Añadir Canal"
+      "addChannel": "Añadir Canal",
+      "diseaseDetection": "Detección de Enfermedades"
     },
     "dashboard": {
       "welcome": "¡Bienvenido de nuevo, Granjero!",
@@ -930,6 +1051,35 @@
       "results": {
         "title": "Recomendaciones de IA",
         "placeholder": "Sus recomendaciones de cultivo aparecerán aquí."
+      }
+    },
+     "diseaseDetection": {
+      "title": "Detección de Enfermedades en Hojas",
+      "description": "Suba o capture una foto de una hoja de planta para detectar enfermedades.",
+      "input": {
+        "title": "Entrada de Imagen",
+        "uploadTab": "Subir Imagen",
+        "cameraTab": "Usar Cámara",
+        "uploadLabel": "Arrastre y suelte una imagen aquí, o haga clic para seleccionar un archivo",
+        "uploadHint": "PNG, JPG o WEBP de hasta 5MB",
+        "useCamera": "Usar Cámara",
+        "capture": "Capturar Foto",
+        "capturing": "Capturando...",
+        "cameraAccessRequired": "Se Requiere Acceso a la Cámara",
+        "cameraAccessDescription": "Por favor, permita el acceso a la cámara para usar esta función."
+      },
+      "preview": {
+        "title": "Vista Previa de la Imagen"
+      },
+      "results": {
+        "title": "Diagnóstico",
+        "placeholder": "Su diagnóstico de enfermedad aparecerá aquí.",
+        "button": "Detectar Enfermedad",
+        "detecting": "Detectando..."
+      },
+      "toast": {
+        "noImage": "Por favor, suba o capture una imagen primero.",
+        "detectionError": "No se pudo obtener el diagnóstico de la enfermedad."
       }
     },
     "marketAnalysis": {

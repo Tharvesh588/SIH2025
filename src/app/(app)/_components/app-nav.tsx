@@ -7,6 +7,7 @@ import {
   Languages,
   LayoutDashboard,
   PlusCircle,
+  ScanLine,
   Sprout,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -39,6 +40,11 @@ export function AppNav() {
       href: '/crop-recommendation',
       icon: Sprout,
       label: translations.navigation.cropRecommendation,
+    },
+    {
+      href: '/disease-detection',
+      icon: ScanLine,
+      label: translations.navigation.diseaseDetection,
     },
     {
       href: '/market-analysis',
