@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ChartTooltipContent } from '@/components/ui/chart';
+import { ChartContainer, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
 
 const chartData = [
   { month: 'Jan', price: 230 },
@@ -20,10 +20,17 @@ const chartData = [
   { month: 'Jun', price: 250 },
 ];
 
+const chartConfig = {
+  price: {
+    label: 'Price',
+    color: 'hsl(var(--primary))',
+  },
+} satisfies ChartConfig;
+
 export function PriceChart() {
   return (
     <div className="h-[250px] w-full">
-      <ResponsiveContainer width="100%" height="100%">
+      <ChartContainer config={chartConfig} className="w-full h-full">
         <AreaChart
           data={chartData}
           margin={{
@@ -32,6 +39,7 @@ export function PriceChart() {
             left: -20,
             bottom: 0,
           }}
+          accessibilityLayer
         >
           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
           <XAxis
@@ -66,7 +74,7 @@ export function PriceChart() {
             strokeWidth={2}
           />
         </AreaChart>
-      </ResponsiveContainer>
+      </ChartContainer>
     </div>
   );
 }
