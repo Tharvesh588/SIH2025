@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Card,
   CardContent,
@@ -15,12 +17,8 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { TrendingDown, TrendingUp, Minus } from 'lucide-react';
-import { Metadata } from 'next';
 import { PriceChart } from './_components/price-chart';
-
-export const metadata: Metadata = {
-  title: 'Market Analysis',
-};
+import { useLanguage } from '@/context/language-context';
 
 const marketData = [
   { crop: 'Wheat', price: '$250/ton', trend: 'up', trend_value: '+2.5%' },
@@ -39,36 +37,43 @@ const TrendIcon = ({ trend }: { trend: string }) => {
 };
 
 export default function MarketAnalysisPage() {
+  const { translations } = useLanguage();
+
+  const translatedMarketData = marketData.map(item => ({
+    ...item,
+    crop: translations.marketAnalysis.crops[item.crop.toLowerCase() as keyof typeof translations.marketAnalysis.crops] || item.crop,
+  }));
+
   return (
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="font-headline text-3xl font-bold tracking-tight">
-          Market Analysis
+          {translations.marketAnalysis.title}
         </h1>
         <p className="text-muted-foreground">
-          Stay updated with the latest crop prices and market trends.
+          {translations.marketAnalysis.description}
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Crop Prices</CardTitle>
+            <CardTitle>{translations.marketAnalysis.prices.title}</CardTitle>
             <CardDescription>
-              Live market data for key agricultural products.
+              {translations.marketAnalysis.prices.description}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Crop</TableHead>
-                  <TableHead>Price</TableHead>
-                  <TableHead className="text-right">24h Trend</TableHead>
+                  <TableHead>{translations.marketAnalysis.prices.table.crop}</TableHead>
+                  <TableHead>{translations.marketAnalysis.prices.table.price}</TableHead>
+                  <TableHead className="text-right">{translations.marketAnalysis.prices.table.trend}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {marketData.map((item) => (
+                {translatedMarketData.map((item) => (
                   <TableRow key={item.crop}>
                     <TableCell className="font-medium">{item.crop}</TableCell>
                     <TableCell>{item.price}</TableCell>
@@ -97,8 +102,8 @@ export default function MarketAnalysisPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Price History (Wheat)</CardTitle>
-            <CardDescription>Price trend over the last 6 months.</CardDescription>
+            <CardTitle>{translations.marketAnalysis.history.title}</CardTitle>
+            <CardDescription>{translations.marketAnalysis.history.description}</CardDescription>
           </CardHeader>
           <CardContent>
             <PriceChart />

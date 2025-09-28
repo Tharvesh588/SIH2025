@@ -1,5 +1,13 @@
 {
   "en": {
+    "navigation": {
+      "dashboard": "Dashboard",
+      "soilAnalysis": "Soil Analysis",
+      "cropRecommendation": "Crop Recommendation",
+      "marketAnalysis": "Market Analysis",
+      "voiceQuery": "Voice Query",
+      "settings": "Settings"
+    },
     "dashboard": {
       "welcome": "Welcome back, Farmer!",
       "description": "Here's an overview of your farm's status and opportunities.",
@@ -37,6 +45,93 @@
         "button": "Explore Market"
       }
     },
+    "soilAnalysis": {
+      "title": "Soil Analysis",
+      "description": "Input your soil data to get a plain language summary and recommendations.",
+      "form": {
+        "ph": { "label": "pH Level" },
+        "moisture": { "label": "Moisture" },
+        "nitrogen": { "label": "Nitrogen" },
+        "phosphorus": { "label": "Phosphorus" },
+        "potassium": { "label": "Potassium" },
+        "organicMatter": { "label": "Organic Matter" },
+        "button": "Analyze Soil"
+      },
+      "results": {
+        "title": "Analysis Summary",
+        "placeholder": "Your soil analysis summary will appear here."
+      }
+    },
+    "cropRecommendation": {
+      "title": "Crop Recommendation",
+      "description": "Describe your land, and our AI will suggest the best crops for you.",
+      "form": {
+        "landDescription": {
+          "label": "Land Description",
+          "placeholder": "e.g., 'My farm is in a temperate climate with loamy soil. I have good access to water from a nearby river. The land is mostly flat.'",
+          "description": "Include details about soil type, climate, water availability, and any other relevant factors."
+        },
+        "button": "Get Recommendations"
+      },
+      "results": {
+        "title": "AI Recommendations",
+        "placeholder": "Your crop recommendations will appear here."
+      }
+    },
+    "marketAnalysis": {
+      "title": "Market Analysis",
+      "description": "Stay updated with the latest crop prices and market trends.",
+      "prices": {
+        "title": "Crop Prices",
+        "description": "Live market data for key agricultural products.",
+        "table": {
+          "crop": "Crop",
+          "price": "Price",
+          "trend": "24h Trend"
+        }
+      },
+      "history": {
+        "title": "Price History (Wheat)",
+        "description": "Price trend over the last 6 months."
+      },
+      "crops": {
+        "wheat": "Wheat",
+        "corn": "Corn",
+        "soybeans": "Soybeans",
+        "rice": "Rice",
+        "barley": "Barley",
+        "tomatoes": "Tomatoes",
+        "potatoes": "Potatoes"
+      }
+    },
+    "voiceQuery": {
+      "title": "Voice Query",
+      "description": "Ask a question in your local language and get an instant, translated recommendation.",
+      "form": {
+        "language": {
+          "label": "Your Language",
+          "placeholder": "Select a language"
+        },
+        "question": {
+          "label": "Your Question",
+          "placeholder": "e.g., 'What crop should I grow on my farm?'",
+          "description": "Type your question here (simulating voice input)."
+        },
+        "button": "Get Advice"
+      },
+      "results": {
+        "title": "AI-Powered Advice",
+        "translation": {
+          "title": "Translation",
+          "description": "Your query was translated to English for our AI model:"
+        },
+        "recommendation": {
+          "title": "Recommendation",
+          "description": "Here is the recommendation in your selected language:"
+        },
+        "placeholder": "Your translated advice will appear here."
+      }
+    },
     "settings": {
       "title": "Settings",
       "description": "Customize your application experience.",
@@ -53,9 +148,32 @@
         }
       },
       "savePreferences": "Save Preferences"
+    },
+    "userNav": {
+      "name": "Farmer",
+      "email": "farmer@terramind.dev",
+      "profile": "Profile",
+      "billing": "Billing",
+      "settings": "Settings",
+      "logOut": "Log out"
+    },
+    "toast": {
+      "error": "Error",
+      "preferencesSaved": {
+        "title": "Preferences Saved",
+        "description": "Your new settings have been applied."
+      }
     }
   },
   "hi": {
+    "navigation": {
+      "dashboard": "डैशबोर्ड",
+      "soilAnalysis": "मृदा विश्लेषण",
+      "cropRecommendation": "फसल सिफारिश",
+      "marketAnalysis": "बाजार विश्लेषण",
+      "voiceQuery": "ध्वनि प्रश्न",
+      "settings": "सेटिंग्स"
+    },
     "dashboard": {
       "welcome": "वापसी पर स्वागत है, किसान!",
       "description": "यहाँ आपके खेत की स्थिति और अवसरों का अवलोकन है।",
@@ -93,6 +211,93 @@
         "button": "बाजार का अन्वेषण करें"
       }
     },
+    "soilAnalysis": {
+      "title": "मृदा विश्लेषण",
+      "description": "साधारण भाषा में सारांश और सिफारिशें प्राप्त करने के लिए अपनी मिट्टी का डेटा इनपुट करें।",
+      "form": {
+        "ph": { "label": "पीएच स्तर" },
+        "moisture": { "label": "नमी" },
+        "nitrogen": { "label": "नाइट्रोजन" },
+        "phosphorus": { "label": "फॉस्फोरस" },
+        "potassium": { "label": "पोटेशियम" },
+        "organicMatter": { "label": "जैविक पदार्थ" },
+        "button": "मिट्टी का विश्लेषण करें"
+      },
+      "results": {
+        "title": "विश्लेषण सारांश",
+        "placeholder": "आपकी मिट्टी का विश्लेषण सारांश यहाँ दिखाई देगा।"
+      }
+    },
+    "cropRecommendation": {
+      "title": "फसल सिफारिश",
+      "description": "अपनी भूमि का वर्णन करें, और हमारा AI आपके लिए सर्वोत्तम फसलों का सुझाव देगा।",
+      "form": {
+        "landDescription": {
+          "label": "भूमि का विवरण",
+          "placeholder": "उदा., 'मेरा खेत समशीतोष्ण जलवायु में है और दोमट मिट्टी है। मेरे पास पास की नदी से पानी की अच्छी सुविधा है। जमीन ज्यादातर समतल है।'",
+          "description": "मिट्टी के प्रकार, जलवायु, पानी की उपलब्धता और किसी भी अन्य प्रासंगिक कारकों के बारे में विवरण शामिल करें।"
+        },
+        "button": "सिफारिशें प्राप्त करें"
+      },
+      "results": {
+        "title": "AI सिफारिशें",
+        "placeholder": "आपकी फसल की सिफारिशें यहाँ दिखाई देंगी।"
+      }
+    },
+    "marketAnalysis": {
+      "title": "बाजार विश्लेषण",
+      "description": "नवीनतम फसल की कीमतों और बाजार के रुझानों से अपडेट रहें।",
+      "prices": {
+        "title": "फसल की कीमतें",
+        "description": "प्रमुख कृषि उत्पादों के लिए लाइव बाजार डेटा।",
+        "table": {
+          "crop": "फसल",
+          "price": "कीमत",
+          "trend": "24 घंटे का रुझान"
+        }
+      },
+      "history": {
+        "title": "मूल्य इतिहास (गेहूं)",
+        "description": "पिछले 6 महीनों में मूल्य की प्रवृत्ति।"
+      },
+      "crops": {
+        "wheat": "गेहूं",
+        "corn": "मक्का",
+        "soybeans": "सोयाबीन",
+        "rice": "चावल",
+        "barley": "जौ",
+        "tomatoes": "टमाटर",
+        "potatoes": "आलू"
+      }
+    },
+    "voiceQuery": {
+      "title": "ध्वनि प्रश्न",
+      "description": "अपनी स्थानीय भाषा में एक प्रश्न पूछें और तुरंत अनुवादित सिफारिश प्राप्त करें।",
+      "form": {
+        "language": {
+          "label": "आपकी भाषा",
+          "placeholder": "एक भाषा चुनें"
+        },
+        "question": {
+          "label": "आपका सवाल",
+          "placeholder": "उदा., 'मेरे खेत में कौन सी फसल उगानी चाहिए?'",
+          "description": "अपना प्रश्न यहाँ टाइप करें (ध्वनि इनपुट का अनुकरण करते हुए)।"
+        },
+        "button": "सलाह प्राप्त करें"
+      },
+      "results": {
+        "title": "AI-संचालित सलाह",
+        "translation": {
+          "title": "अनुवाद",
+          "description": "आपके प्रश्न का हमारे AI मॉडल के लिए अंग्रेजी में अनुवाद किया गया था:"
+        },
+        "recommendation": {
+          "title": "सिफारिश",
+          "description": "आपकी चयनित भाषा में सिफारिश यहाँ है:"
+        },
+        "placeholder": "आपकी अनुवादित सलाह यहाँ दिखाई देगी।"
+      }
+    },
     "settings": {
       "title": "सेटिंग्स",
       "description": "अपने एप्लिकेशन अनुभव को अनुकूलित करें।",
@@ -109,6 +314,21 @@
         }
       },
       "savePreferences": "वरीयताएँ सहेजें"
+    },
+    "userNav": {
+      "name": "किसान",
+      "email": "farmer@terramind.dev",
+      "profile": "प्रोफ़ाइल",
+      "billing": "बिलिंग",
+      "settings": "सेटिंग्स",
+      "logOut": "लॉग आउट करें"
+    },
+    "toast": {
+      "error": "त्रुटि",
+      "preferencesSaved": {
+        "title": "वरीयताएँ सहेजी गईं",
+        "description": "आपकी नई सेटिंग्स लागू कर दी गई हैं।"
+      }
     }
   }
 }

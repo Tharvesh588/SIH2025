@@ -28,6 +28,7 @@ import { Loader2, Mic, Languages, Sparkles } from 'lucide-react';
 import { handleVoiceQuery } from './actions';
 import { useToast } from '@/hooks/use-toast';
 import type { VoiceQueryTranslationOutput } from '@/ai/flows/voice-query-translation';
+import { useLanguage } from '@/context/language-context';
 
 const formSchema = z.object({
   voiceQuery: z.string().min(10, {
@@ -44,6 +45,7 @@ export default function VoiceQueryPage() {
   const [isPending, startTransition] = useTransition();
   const [result, setResult] = useState<VoiceQueryTranslationOutput | null>(null);
   const { toast } = useToast();
+  const { translations } = useLanguage();
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -62,7 +64,7 @@ export default function VoiceQueryPage() {
       } else {
         toast({
           variant: 'destructive',
-          title: 'Error',
+          title: translations.toast.error,
           description: response.error,
         });
       }
@@ -73,9 +75,9 @@ export default function VoiceQueryPage() {
     <div className="grid gap-8 md:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline text-3xl">Voice Query</CardTitle>
+          <CardTitle className="font-headline text-3xl">{translations.voiceQuery.title}</CardTitle>
           <CardDescription>
-            Ask a question in your local language and get an instant, translated recommendation.
+            {translations.voiceQuery.description}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -86,21 +88,21 @@ export default function VoiceQueryPage() {
                 name="localLanguage"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Your Language</FormLabel>
+                    <FormLabel>{translations.voiceQuery.form.language.label}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select a language" />
+                          <SelectValue placeholder={translations.voiceQuery.form.language.placeholder} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="English">English</SelectItem>
                         <SelectItem value="Hindi">Hindi</SelectItem>
+                        <SelectItem value="Santali">Santali (Jharkhand)</SelectItem>
                         <SelectItem value="Tamil">Tamil</SelectItem>
                         <SelectItem value="Telugu">Telugu</SelectItem>
                         <SelectItem value="Malayalam">Malayalam</SelectItem>
                         <SelectItem value="Kannada">Kannada</SelectItem>
-                        <SelectItem value="Santali">Santali</SelectItem>
                         <SelectItem value="Assamese">Assamese</SelectItem>
                         <SelectItem value="Bengali">Bengali</SelectItem>
                         <SelectItem value="Bodo">Bodo</SelectItem>
@@ -138,15 +140,15 @@ export default function VoiceQueryPage() {
                 name="voiceQuery"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Your Question</FormLabel>
+                    <FormLabel>{translations.voiceQuery.form.question.label}</FormLabel>
                     <FormControl>
                       <div className="relative">
-                        <Input placeholder="e.g., 'मेरे खेत में कौन सी फसल उगानी चाहिए?'" {...field} />
+                        <Input placeholder={translations.voiceQuery.form.question.placeholder} {...field} />
                         <Mic className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                       </div>
                     </FormControl>
                     <FormDescription>
-                      Type your question here (simulating voice input).
+                      {translations.voiceQuery.form.question.description}
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -154,7 +156,7 @@ export default function VoiceQueryPage() {
               />
               <Button type="submit" disabled={isPending}>
                 {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Get Advice
+                {translations.voiceQuery.form.button}
               </Button>
             </form>
           </Form>
@@ -165,7 +167,7 @@ export default function VoiceQueryPage() {
         <Card className="min-h-[300px]">
           <CardHeader>
             <CardTitle className="font-headline flex items-center gap-2">
-              <Sparkles /> AI-Powered Advice
+              <Sparkles /> {translations.voiceQuery.results.title}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -177,18 +179,18 @@ export default function VoiceQueryPage() {
             {result && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="font-semibold text-lg flex items-center gap-2"><Languages/> Translation</h3>
+                  <h3 className="font-semibold text-lg flex items-center gap-2"><Languages/> {translations.voiceQuery.results.translation.title}</h3>
                   <p className="text-sm text-muted-foreground mt-1">
-                    Your query was translated to English for our AI model:
+                    {translations.voiceQuery.results.translation.description}
                   </p>
                   <blockquote className="mt-2 border-l-2 pl-4 italic">
                     {result.translatedQuery}
                   </blockquote>
                 </div>
                  <div>
-                  <h3 className="font-semibold text-lg flex items-center gap-2"><Sparkles className="text-primary" /> Recommendation</h3>
+                  <h3 className="font-semibold text-lg flex items-center gap-2"><Sparkles className="text-primary" /> {translations.voiceQuery.results.recommendation.title}</h3>
                   <p className="text-sm text-muted-foreground mt-1">
-                    Here is the recommendation in your selected language:
+                    {translations.voiceQuery.results.recommendation.description}
                   </p>
                   <blockquote className="mt-2 border-l-2 pl-4 italic">
                     {result.cropRecommendation}
@@ -198,7 +200,7 @@ export default function VoiceQueryPage() {
             )}
             {!isPending && !result && (
               <div className="flex items-center justify-center h-full text-center text-muted-foreground">
-                <p>Your translated advice will appear here.</p>
+                <p>{translations.voiceQuery.results.placeholder}</p>
               </div>
             )}
           </CardContent>

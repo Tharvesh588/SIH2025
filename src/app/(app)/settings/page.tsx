@@ -51,8 +51,8 @@ export default function SettingsPage() {
     setLanguage(selectedLanguage);
 
     toast({
-      title: 'Preferences Saved',
-      description: 'Your new settings have been applied.',
+      title: translations.toast.preferencesSaved.title,
+      description: translations.toast.preferencesSaved.description,
     });
   };
 

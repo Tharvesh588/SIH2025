@@ -20,6 +20,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Loader2, Sprout } from 'lucide-react';
 import { handleCropRecommendation } from './actions';
 import { useToast } from '@/hooks/use-toast';
+import { useLanguage } from '@/context/language-context';
 
 const formSchema = z.object({
   landDescription: z.string().min(20, {
@@ -33,6 +34,7 @@ export default function CropRecommendationPage() {
   const [isPending, startTransition] = useTransition();
   const [recommendation, setRecommendation] = useState<string | null>(null);
   const { toast } = useToast();
+  const { translations } = useLanguage();
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -50,7 +52,7 @@ export default function CropRecommendationPage() {
       } else {
         toast({
           variant: 'destructive',
-          title: 'Error',
+          title: translations.toast.error,
           description: result.error,
         });
       }
@@ -61,9 +63,9 @@ export default function CropRecommendationPage() {
     <div className="grid gap-8 md:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline text-3xl">Crop Recommendation</CardTitle>
+          <CardTitle className="font-headline text-3xl">{translations.cropRecommendation.title}</CardTitle>
           <CardDescription>
-            Describe your land, and our AI will suggest the best crops for you.
+            {translations.cropRecommendation.description}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -74,16 +76,16 @@ export default function CropRecommendationPage() {
                 name="landDescription"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Land Description</FormLabel>
+                    <FormLabel>{translations.cropRecommendation.form.landDescription.label}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="e.g., 'My farm is in a temperate climate with loamy soil. I have good access to water from a nearby river. The land is mostly flat.'"
+                        placeholder={translations.cropRecommendation.form.landDescription.placeholder}
                         rows={6}
                         {...field}
                       />
                     </FormControl>
                     <FormDescription>
-                      Include details about soil type, climate, water availability, and any other relevant factors.
+                      {translations.cropRecommendation.form.landDescription.description}
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -91,7 +93,7 @@ export default function CropRecommendationPage() {
               />
               <Button type="submit" disabled={isPending}>
                 {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Get Recommendations
+                {translations.cropRecommendation.form.button}
               </Button>
             </form>
           </Form>
@@ -102,7 +104,7 @@ export default function CropRecommendationPage() {
         <Card className="min-h-[300px]">
           <CardHeader>
             <CardTitle className="font-headline flex items-center gap-2">
-              <Sprout /> AI Recommendations
+              <Sprout /> {translations.cropRecommendation.results.title}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -118,7 +120,7 @@ export default function CropRecommendationPage() {
             )}
             {!isPending && !recommendation && (
               <div className="flex items-center justify-center h-full text-center text-muted-foreground">
-                <p>Your crop recommendations will appear here.</p>
+                <p>{translations.cropRecommendation.results.placeholder}</p>
               </div>
             )}
           </CardContent>

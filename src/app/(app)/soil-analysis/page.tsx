@@ -9,17 +9,16 @@ import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
 } from '@/components/ui/form';
 import { Slider } from '@/components/ui/slider';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Loader2, TestTube2 } from 'lucide-react';
 import { handleSoilAnalysis } from './actions';
 import { useToast } from '@/hooks/use-toast';
+import { useLanguage } from '@/context/language-context';
 
 const formSchema = z.object({
   ph: z.number().min(0).max(14),
@@ -36,6 +35,7 @@ export default function SoilAnalysisPage() {
   const [isPending, startTransition] = useTransition();
   const [summary, setSummary] = useState<string | null>(null);
   const { toast } = useToast();
+  const { translations } = useLanguage();
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -58,7 +58,7 @@ export default function SoilAnalysisPage() {
       } else {
         toast({
           variant: 'destructive',
-          title: 'Error',
+          title: translations.toast.error,
           description: result.error,
         });
       }
@@ -69,9 +69,9 @@ export default function SoilAnalysisPage() {
     <div className="grid gap-8 md:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline text-3xl">Soil Analysis</CardTitle>
+          <CardTitle className="font-headline text-3xl">{translations.soilAnalysis.title}</CardTitle>
           <CardDescription>
-            Input your soil data to get a plain language summary and recommendations.
+            {translations.soilAnalysis.description}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -82,7 +82,7 @@ export default function SoilAnalysisPage() {
                 name="ph"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>pH Level ({field.value.toFixed(1)})</FormLabel>
+                    <FormLabel>{translations.soilAnalysis.form.ph.label} ({field.value.toFixed(1)})</FormLabel>
                     <FormControl>
                       <Slider
                         min={0}
@@ -100,7 +100,7 @@ export default function SoilAnalysisPage() {
                 name="moisture"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Moisture ({field.value}%)</FormLabel>
+                    <FormLabel>{translations.soilAnalysis.form.moisture.label} ({field.value}%)</FormLabel>
                     <FormControl>
                       <Slider
                         min={0}
@@ -118,7 +118,7 @@ export default function SoilAnalysisPage() {
                 name="nitrogen"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nitrogen ({field.value} ppm)</FormLabel>
+                    <FormLabel>{translations.soilAnalysis.form.nitrogen.label} ({field.value} ppm)</FormLabel>
                     <FormControl>
                       <Slider
                         min={0}
@@ -136,7 +136,7 @@ export default function SoilAnalysisPage() {
                 name="phosphorus"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Phosphorus ({field.value} ppm)</FormLabel>
+                    <FormLabel>{translations.soilAnalysis.form.phosphorus.label} ({field.value} ppm)</FormLabel>
                     <FormControl>
                       <Slider
                         min={0}
@@ -154,7 +154,7 @@ export default function SoilAnalysisPage() {
                 name="potassium"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Potassium ({field.value} ppm)</FormLabel>
+                    <FormLabel>{translations.soilAnalysis.form.potassium.label} ({field.value} ppm)</FormLabel>
                     <FormControl>
                       <Slider
                         min={0}
@@ -172,7 +172,7 @@ export default function SoilAnalysisPage() {
                 name="organicMatter"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Organic Matter ({field.value.toFixed(1)}%)</FormLabel>
+                    <FormLabel>{translations.soilAnalysis.form.organicMatter.label} ({field.value.toFixed(1)}%)</FormLabel>
                     <FormControl>
                       <Slider
                         min={0}
@@ -187,7 +187,7 @@ export default function SoilAnalysisPage() {
               />
               <Button type="submit" disabled={isPending}>
                 {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Analyze Soil
+                {translations.soilAnalysis.form.button}
               </Button>
             </form>
           </Form>
@@ -198,7 +198,7 @@ export default function SoilAnalysisPage() {
         <Card className="min-h-[300px]">
           <CardHeader>
             <CardTitle className="font-headline flex items-center gap-2">
-              <TestTube2 /> Analysis Summary
+              <TestTube2 /> {translations.soilAnalysis.results.title}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -214,7 +214,7 @@ export default function SoilAnalysisPage() {
             )}
             {!isPending && !summary && (
               <div className="flex items-center justify-center h-full text-center text-muted-foreground">
-                <p>Your soil analysis summary will appear here.</p>
+                <p>{translations.soilAnalysis.results.placeholder}</p>
               </div>
             )}
           </CardContent>
